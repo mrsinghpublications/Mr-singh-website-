@@ -1813,7 +1813,7 @@ async function sendOtp(identifier, purpose, name, isResend){
   if(firebaseLive && norm.type==='phone' && firebaseAuth){
     try{
       if(window._recaptcha){ try{ window._recaptcha.clear(); }catch(e){} window._recaptcha=null; }
-      window._recaptcha=new firebase.auth.RecaptchaVerifier('recaptcha-container',{size:'invisible'},firebaseAuth);
+      window._recaptcha=new firebase.auth.RecaptchaVerifier('recaptcha-container',{size:'invisible'});
       await window._recaptcha.render();
       const conf=await firebaseAuth.signInWithPhoneNumber(norm.id, window._recaptcha);
       pendingOtp.fb=conf; toast('OTP sent by Firebase to '+norm.label+'.'); return true;
