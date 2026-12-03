@@ -104,6 +104,7 @@
       <button onclick="installApp()" id="installBtn" class="hidden outline-btn rounded-full px-3 py-2 text-xs font-semibold"><i class="fa-solid fa-download mr-1 text-[#C59B27]"></i>Install App</button>
       <a href="about.html" class="hidden md:inline-flex outline-btn rounded-full px-3 py-2 text-xs font-semibold"><i class="fa-solid fa-circle-info mr-1 text-[#C59B27]"></i>About</a>
       <a href="pricing.html" class="hidden md:inline-flex outline-btn rounded-full px-3 py-2 text-xs font-semibold"><i class="fa-solid fa-indian-rupee-sign mr-1 text-[#C59B27]"></i>Pricing</a>
+      <button onclick="openPractice()" class="hidden md:inline-flex outline-btn rounded-full px-3 py-2 text-xs font-semibold"><i class="fa-solid fa-clipboard-question mr-1 text-[#C59B27]"></i>Practice</button>
       <a href="#contact" class="hidden md:inline-flex outline-btn rounded-full px-3 py-2 text-xs font-semibold"><i class="fa-regular fa-envelope mr-1 text-[#C59B27]"></i>Contact</a>
       <button id="libraryBtn" onclick="openLibrary()" class="outline-btn rounded-full px-4 py-2 text-xs sm:text-sm font-semibold"><i class="fa-solid fa-book-open-reader mr-1 text-[#C59B27]"></i><span class="hidden sm:inline">My Library</span><span class="sm:hidden">Library</span></button>
       <button id="notifBell" onclick="openNotifs()" class="relative outline-btn rounded-full w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center" title="Notifications"><i class="fa-regular fa-bell text-[#C59B27]"></i><span id="notifCount" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#C59B27] text-white text-[10px] font-bold flex items-center justify-center">0</span></button>
@@ -137,6 +138,7 @@
       <div class="flex flex-wrap gap-3 mt-5">
         <button onclick="document.getElementById('store').scrollIntoView({behavior:'smooth'})" class="gold-btn rounded-full px-5 py-2.5 text-sm font-semibold"><i class="fa-solid fa-book-open mr-2"></i>Browse Books</button>
         <button onclick="showOnly('live')" class="outline-btn rounded-full px-5 py-2.5 text-sm font-semibold"><i class="fa-solid fa-bolt mr-2 text-[#C59B27]"></i>Live Books Only</button>
+        <button onclick="openPractice()" class="outline-btn rounded-full px-5 py-2.5 text-sm font-semibold"><i class="fa-solid fa-clipboard-question mr-2 text-[#C59B27]"></i>Free Practice • Mock Test</button>
       </div>
       <div class="flex flex-wrap gap-x-6 gap-y-2 mt-5 text-xs text-gray-600">
         <span><i class="fa-solid fa-shield-halved text-[#C59B27] mr-1"></i>Secure payment: Cashfree / Razorpay</span>
@@ -194,6 +196,23 @@
     </div>
   </section>
 
+  <!-- ============ FREE PRACTICE PROMO (v19.6.2) ============ -->
+  <section class="glass rounded-3xl p-6 sm:p-8 mt-10">
+    <div class="flex flex-col md:flex-row gap-6 items-start md:items-center">
+      <div class="flex-1">
+        <span class="inline-flex items-center gap-2 text-[11px] font-bold tracking-widest uppercase text-[#9A7B1A] bg-[rgba(212,175,55,.12)] border border-[rgba(212,175,55,.35)] rounded-full px-3 py-1"><i class="fa-solid fa-clipboard-question"></i>Free Practice • BPSC</span>
+        <h2 class="font-serif font-bold text-2xl sm:text-3xl mt-3">Practice karein, exam jaisa feel payein.</h2>
+        <p class="text-sm text-gray-600 mt-2 max-w-xl">Daily MCQ set, subject-wise practice, timer wale mock tests (sahi +1, galat −1/3), previous year questions aur current affairs quiz. Sab free, bina login ke. Har jawab ke baad vyakhya milegi.</p>
+        <div class="flex flex-wrap gap-x-6 gap-y-2 mt-4 text-xs text-gray-600">
+          <span><strong id="promoQCount" class="font-serif text-base text-[#1E1E1E]">–</strong> practice questions</span>
+          <span><strong id="promoTCount" class="font-serif text-base text-[#1E1E1E]">–</strong> mock tests</span>
+          <span><strong id="promoPYQCount" class="font-serif text-base text-[#1E1E1E]">–</strong> PYQ</span>
+        </div>
+      </div>
+      <button onclick="openPractice()" class="gold-btn rounded-full px-6 py-3 text-sm font-semibold shrink-0">Start Free Practice →</button>
+    </div>
+  </section>
+
   <!-- ============ CONTACT ============ -->
   <section id="contact" class="glass rounded-3xl p-6 sm:p-8 mt-10 flex flex-col md:flex-row gap-6 items-start">
     <img src="logo.png" alt="Mr Singh Publications" class="h-20 w-auto object-contain" onerror="this.style.display='none'">
@@ -225,7 +244,7 @@
       <p class="mt-1">Made with care in Bihar, India • Prices in INR (₹)</p>
       <button id="footerAdminBtn" onclick="openAdmin()" class="mt-2 underline hover:text-[#9A7B1A]">Admin Login</button>
       <p class="mt-1"><a class="underline hover:text-[#9A7B1A]" href=" https://mrsinghpublications.isroot.in/" target="_blank" rel="noopener">Website: mrsinghpublications.isroot.in</a></p>
-      <p class="mt-1"><a class="underline hover:text-[#9A7B1A]" href="about.html">About the publisher</a> • <a class="underline hover:text-[#9A7B1A]" href="pricing.html">Pricing</a> • <a class="underline hover:text-[#9A7B1A]" href="contact.html">Contact us</a> • <a class="underline hover:text-[#9A7B1A]" href="https://github.com/mrsinghpublications/Mr-singh-website-" target="_blank" rel="noopener">GitHub</a></p>
+      <p class="mt-1"><a class="underline hover:text-[#9A7B1A]" href="about.html">About the publisher</a> • <a class="underline hover:text-[#9A7B1A]" href="pricing.html">Pricing</a> • <button onclick="openPractice()" class="underline hover:text-[#9A7B1A]">Practice</button> • <a class="underline hover:text-[#9A7B1A]" href="contact.html">Contact us</a> • <a class="underline hover:text-[#9A7B1A]" href="https://github.com/mrsinghpublications/Mr-singh-website-" target="_blank" rel="noopener">GitHub</a></p>
       <p class="mt-1"><a class="underline hover:text-[#9A7B1A]" href="?app=1">Open as App (customer-only preview)</a> • <a class="underline hover:text-[#9A7B1A]" href="?mode=web">Open as Website</a></p>
     </div>
   </div>
@@ -629,6 +648,142 @@
 </div>
 
 <div id="announceBar" class="hidden max-w-7xl mx-auto px-4 sm:px-6 pt-4"><div class="rounded-full px-4 py-2 text-xs font-semibold text-center text-[#7A5E10] border border-[rgba(212,175,55,.4)]" style="background:linear-gradient(90deg,rgba(212,175,55,.16),rgba(212,175,55,.07))"><i class="fa-solid fa-bullhorn mr-2"></i><span id="announceText"></span></div></div>
+<!-- ============ PRACTICE (v19.6.2: Daily MCQ / Mock Test / PYQ / Current Affairs) ============ -->
+<div id="practiceView" class="hidden fixed inset-0 z-50 bg-[#FDFBF7] overflow-y-auto">
+  <div class="sticky top-0 z-10 glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-3 flex-wrap">
+      <img src="logo.png" alt="Mr Singh Publications" class="h-10 w-auto object-contain" onerror="this.style.display='none'">
+      <div class="leading-tight"><p class="font-serif font-bold">Free Practice • BPSC</p><p class="text-[11px] text-[#9A7B1A] font-medium">Daily MCQ • Mock Test • PYQ • Current Affairs</p></div>
+      <div class="ml-auto flex gap-2 flex-wrap items-center">
+        <span id="practiceCounts" class="text-[11px] font-semibold text-gray-500"></span>
+        <button onclick="closePractice()" class="gold-btn rounded-full px-4 py-2 text-xs font-semibold"><i class="fa-solid fa-store mr-1"></i>View Store</button>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-3 flex gap-2 overflow-x-auto hide-scroll" id="practiceTabs">
+      <button onclick="showPracticeTab('daily')" data-ptab="daily" class="practice-tab tab-btn active rounded-full px-4 py-1.5 text-xs font-semibold border border-[rgba(212,175,55,.4)] bg-white whitespace-nowrap">Daily Practice</button>
+      <button onclick="showPracticeTab('subjects')" data-ptab="subjects" class="practice-tab tab-btn rounded-full px-4 py-1.5 text-xs font-semibold border border-[rgba(212,175,55,.4)] bg-white whitespace-nowrap">Subject-wise</button>
+      <button onclick="showPracticeTab('tests')" data-ptab="tests" class="practice-tab tab-btn rounded-full px-4 py-1.5 text-xs font-semibold border border-[rgba(212,175,55,.4)] bg-white whitespace-nowrap">Mock Tests</button>
+      <button onclick="showPracticeTab('pyq')" data-ptab="pyq" class="practice-tab tab-btn rounded-full px-4 py-1.5 text-xs font-semibold border border-[rgba(212,175,55,.4)] bg-white whitespace-nowrap">PYQ</button>
+      <button onclick="showPracticeTab('ca')" data-ptab="ca" class="practice-tab tab-btn rounded-full px-4 py-1.5 text-xs font-semibold border border-[rgba(212,175,55,.4)] bg-white whitespace-nowrap">Current Affairs</button>
+      <button onclick="showPracticeTab('leaderboard')" data-ptab="leaderboard" class="practice-tab tab-btn rounded-full px-4 py-1.5 text-xs font-semibold border border-[rgba(212,175,55,.4)] bg-white whitespace-nowrap">Leaderboard</button>
+      <button onclick="showPracticeTab('progress')" data-ptab="progress" class="practice-tab tab-btn rounded-full px-4 py-1.5 text-xs font-semibold border border-[rgba(212,175,55,.4)] bg-white whitespace-nowrap">Meri Pragati</button>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <p id="practiceCloudNote" class="hidden text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mb-4">Cloud se questions load nahi ho paye. Abhi sample questions dikh rahe hain. Admin Tab 7 (Practice) se apne questions add karein.</p>
+
+    <!-- DAILY -->
+    <div id="ptab-daily">
+      <div class="glass rounded-3xl p-5 sm:p-6">
+        <h2 class="font-serif font-bold text-lg">Aaj ka Practice Set</h2>
+        <p class="text-xs text-gray-500 mt-1">Roz ka MCQ set. Har sawaal ke baad sahi jawab aur vyakhya milegi. Set har din apne aap badalta hai.</p>
+        <div id="dailyBox" class="mt-4"></div>
+      </div>
+    </div>
+
+    <!-- SUBJECTS -->
+    <div id="ptab-subjects" class="hidden">
+      <div class="glass rounded-3xl p-5 sm:p-6">
+        <h2 class="font-serif font-bold text-lg">Subject-wise Practice</h2>
+        <p class="text-xs text-gray-500 mt-1">Subject chunein aur usi ke questions ki practice karein. Sawaal ke baad turant vyakhya milegi.</p>
+        <div id="subjectBox" class="mt-4"></div>
+      </div>
+    </div>
+
+    <!-- MOCK TESTS -->
+    <div id="ptab-tests" class="hidden">
+      <div class="glass rounded-3xl p-5 sm:p-6">
+        <h2 class="font-serif font-bold text-lg">Mock Tests</h2>
+        <p class="text-xs text-gray-500 mt-1">Exam jaisa test: timer, BPSC pattern marking (sahi +1, galat −1/3, na chuna 0). Test ke dauraan jawab nahi dikhenge; result submit ke baad milega.</p>
+        <div id="testBox" class="mt-4"></div>
+      </div>
+    </div>
+
+    <!-- PYQ -->
+    <div id="ptab-pyq" class="hidden">
+      <div class="glass rounded-3xl p-5 sm:p-6">
+        <h2 class="font-serif font-bold text-lg">Previous Year Questions (PYQ)</h2>
+        <p class="text-xs text-gray-500 mt-1">Exam aur saal ke hisaab se pichle saalon ke questions. Jawab aur vyakhya ke saath. Neeche topic-frequency table batata hai kaunsa topic kitni baar aaya hai.</p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <select id="pyqExam" onchange="renderPYQ()" class="inp !w-auto !py-2 !px-3 !text-xs !rounded-full font-medium"><option value="">Sabhi Exams</option><option>BPSC CCE</option><option>BPSC TRE</option><option>BSSC CGL</option><option>Bihar Police</option></select>
+          <select id="pyqYear" onchange="renderPYQ()" class="inp !w-auto !py-2 !px-3 !text-xs !rounded-full font-medium"><option value="">Sabhi Saal</option></select>
+          <button onclick="startPYQQuiz()" class="gold-btn rounded-full px-4 py-2 text-xs font-semibold">Is filter ka Quiz dein</button>
+        </div>
+        <div id="pyqBox" class="mt-4"></div>
+        <h3 class="font-semibold text-sm mt-6">Topic Frequency: kaunsa topic kitni baar aaya</h3>
+        <div id="pyqTopics" class="mt-2 overflow-x-auto"></div>
+      </div>
+    </div>
+
+    <!-- CURRENT AFFAIRS -->
+    <div id="ptab-ca" class="hidden">
+      <div class="glass rounded-3xl p-5 sm:p-6">
+        <h2 class="font-serif font-bold text-lg">Current Affairs</h2>
+        <p class="text-xs text-gray-500 mt-1">Samachar padhein, phir usi par quiz dein. Har article ke neeche uske questions hain.</p>
+        <div id="caBox" class="mt-4"></div>
+      </div>
+    </div>
+
+    <!-- LEADERBOARD -->
+    <div id="ptab-leaderboard" class="hidden">
+      <div class="glass rounded-3xl p-5 sm:p-6">
+        <h2 class="font-serif font-bold text-lg">Leaderboard</h2>
+        <p class="text-xs text-gray-500 mt-1">Sabse achhe scores. Mock test ya quiz ke result ke baad apna naam save karein, to aapka score yahan aayega.</p>
+        <div id="boardBox" class="mt-4"></div>
+      </div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div id="ptab-progress" class="hidden">
+      <div class="glass rounded-3xl p-5 sm:p-6">
+        <h2 class="font-serif font-bold text-lg">Meri Pragati</h2>
+        <p class="text-xs text-gray-500 mt-1">Aapke attempts is browser me save hote hain: kul attempts, accuracy aur subject-wise score.</p>
+        <div id="progressBox" class="mt-4"></div>
+      </div>
+    </div>
+
+    <!-- QUIZ PLAYER -->
+    <div id="quizBox" class="hidden mt-2">
+      <div class="glass rounded-3xl p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-3 flex-wrap">
+          <div><h3 id="quizTitle" class="font-serif font-bold text-lg"></h3><p id="quizMeta" class="text-xs text-gray-500 mt-1"></p></div>
+          <span id="quizTimer" class="hidden font-mono font-bold text-sm bg-[#F5EFE6] border border-[rgba(212,175,55,.45)] rounded-full px-3 py-1.5"></span>
+        </div>
+        <div class="h-2 bg-[#F5EFE6] rounded-full mt-4 overflow-hidden"><div id="quizProg" class="h-full bg-[#C59B27] rounded-full" style="width:0%"></div></div>
+        <div id="quizPalette" class="flex flex-wrap gap-1.5 mt-4"></div>
+        <div id="quizQ" class="mt-5"></div>
+        <div id="quizOpts" class="grid gap-2 mt-3"></div>
+        <div id="quizExp" class="hidden mt-3 text-sm bg-[#F5EFE6] border border-[rgba(212,175,55,.35)] rounded-2xl p-3"></div>
+        <div class="flex gap-2 mt-5 flex-wrap">
+          <button id="quizPrevBtn" onclick="quizPrev()" class="outline-btn rounded-full px-4 py-2 text-xs font-semibold">← Previous</button>
+          <button id="quizNextBtn" onclick="quizNext()" class="outline-btn rounded-full px-4 py-2 text-xs font-semibold">Next →</button>
+          <button onclick="submitQuiz()" class="gold-btn rounded-full px-5 py-2 text-xs font-semibold ml-auto">Submit Test</button>
+          <button onclick="closeQuiz()" class="outline-btn rounded-full px-4 py-2 text-xs font-semibold">Band karein</button>
+        </div>
+        <p class="text-[11px] text-gray-500 mt-3">Marking: sahi +1 • galat −1/3 • E (Not Attempted) ya khaali 0. Practice mode me jawab chunte hi vyakhya dikhegi; Mock Test mode me result submit ke baad milega.</p>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="resultBox" class="hidden mt-2">
+      <div class="glass rounded-3xl p-5 sm:p-6">
+        <h3 class="font-serif font-bold text-lg">Result</h3>
+        <div id="resultSummary" class="mt-3"></div>
+        <div class="mt-4 flex gap-2 flex-wrap items-center">
+          <input id="scoreName" class="inp !w-auto flex-1 min-w-[180px]" placeholder="Apna naam (Leaderboard ke liye)" maxlength="40">
+          <button onclick="saveScore()" class="gold-btn rounded-full px-4 py-2 text-xs font-semibold">Leaderboard me Save karein</button>
+        </div>
+        <p id="scoreSavedMsg" class="text-xs text-green-700 mt-2 hidden">Score save ho gaya. Leaderboard tab me dekhein.</p>
+        <h4 class="font-semibold text-sm mt-6">Har sawaal ka review</h4>
+        <div id="resultReview" class="mt-2 space-y-3"></div>
+        <button onclick="closeQuiz()" class="outline-btn rounded-full px-5 py-2 text-xs font-semibold mt-5">Practice par wapas</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
 <div id="toasts" class="fixed bottom-4 right-4 z-[70] space-y-2 w-[calc(100%-2rem)] max-w-sm"></div>
 
 <script>
@@ -2289,12 +2444,13 @@ function requestEbookEmail(orderId){
 
 /* ---- Admin tabs override (adds Coupons + Notifications) ---- */
 function showAdminTab(tab){
-  ['books','add','settings','customers','coupons','notify'].forEach(t=>{ const el=document.getElementById('tab-'+t); if(el) el.classList.toggle('hidden', t!==tab); });
+  ['books','add','settings','customers','coupons','notify','practice'].forEach(t=>{ const el=document.getElementById('tab-'+t); if(el) el.classList.toggle('hidden', t!==tab); });
   document.querySelectorAll('.admin-tab').forEach(b=>b.classList.toggle('active', b.dataset.atab===tab));
   if(tab==='settings') fillSettingsForm();
   if(tab==='customers'){ loadCustomersFromFirestore(); renderCustomers(); renderRequests(); renderCustDetails(); }
   if(tab==='coupons') renderCoupons();
   if(tab==='notify') renderNotifAdmin();
+  if(tab==='practice'){ injectPracticeAdminTab(); renderPracticeAdmin(); }
 }
 
 /* ---- Free eBooks filter ---- */
@@ -3410,5 +3566,494 @@ if(typeof handleFirebaseUser==='function'){
 })();
 </script>
 
+<script>
+/* ================= PRACTICE MODULE v19.6.2 (Daily MCQ / Mock Test / PYQ / Current Affairs) =================
+   VidyaDham-style practice, Mr Singh Publications ke store me. Dashboard/store ka baaki sab same hai.
+   Sample questions built-in hain (Admin Tab 7 se band bhi kar sakte hain). Admin ke questions
+   Firestore collections me save hote hain: practiceQuestions, mockTests, caArticles, practiceScores.
+   Rules ke liye firestore.rules dekhein (v19.6.2). */
+var PRACTICE_SAMPLE_QS = [
+  {q:'Bihar ki rajdhani kaun si hai?', opts:['Patna','Gaya','Muzaffarpur','Bhagalpur'], ans:0, exp:'Patna Bihar ki rajdhani hai; iska prachin naam Pataliputra hai.', subject:'Bihar Special', topic:'Rajya', type:'practice', exam:'BPSC CCE', paper:'', year:''},
+  {q:'Nalanda Vishwavidyalaya ki sthapana kis shasak ne karwai thi?', opts:['Kumaragupta I','Harshavardhan','Ashok','Chandragupta Maurya'], ans:0, exp:'5th century me Gupta shasak Kumaragupta I ne Nalanda ki sthapana ki thi.', subject:'History', topic:'Ancient India', type:'practice', exam:'BPSC CCE', paper:'', year:''},
+  {q:'Champaran Satyagrah kis varsh hua tha?', opts:['1915','1917','1919','1921'], ans:1, exp:'Mahatma Gandhi ne 1917 me Champaran me Bharat me apna pehla satyagrah kiya tha.', subject:'History', topic:'Freedom Struggle', type:'practice', exam:'BPSC CCE', paper:'', year:''},
+  {q:'Bharat ka Samvidhan kab lagu hua?', opts:['15 August 1947','26 November 1949','26 January 1950','15 August 1950'], ans:2, exp:'Samvidhan 26 November 1949 ko apnaya gaya aur 26 January 1950 ko lagu hua.', subject:'Polity', topic:'Constitution', type:'practice', exam:'BPSC CCE', paper:'', year:''},
+  {q:'Bharat ke pratham Rashtrapati kaun the?', opts:['Dr. Rajendra Prasad','Dr. S. Radhakrishnan','Giani Zail Singh','Dr. A.P.J. Abdul Kalam'], ans:0, exp:'Dr. Rajendra Prasad (Bihar se) Bharat ke pratham Rashtrapati the.', subject:'Polity', topic:'President', type:'practice', exam:'BPSC CCE', paper:'', year:''},
+  {q:'Ganga nadi Bihar me kis disha me behti hai?', opts:['Uttar se Dakshin','Dakshin se Uttar','Paschim se Purab','Purab se Paschim'], ans:2, exp:'Ganga Bihar me paschim se purab ki ore behti hai.', subject:'Geography', topic:'Rivers', type:'practice', exam:'BPSC CCE', paper:'', year:''},
+  {q:'Kalinga yuddh ke baad Samrat Ashok ne kya apnaya?', opts:['Jain dharm','Bauddh dharm (Dhamma)','Shaiv dharm','Vaishnav dharm'], ans:1, exp:'261 BCE ke Kalinga yuddh ke baad Ashok ne Dhamma ki neeti apnai.', subject:'History', topic:'Mauryan Empire', type:'practice', exam:'BPSC CCE', paper:'', year:''},
+  {q:'Bihar ke pratham Mukhyamantri kaun the?', opts:['Shri Krishna Singh','Lalu Prasad Yadav','Nitish Kumar','Karpoori Thakur'], ans:0, exp:'Shri Krishna Singh (1946-1961) Bihar ke pratham Mukhyamantri the.', subject:'Bihar Special', topic:'Polity', type:'practice', exam:'BPSC CCE', paper:'', year:''},
+  {q:'Nirvat (vacuum) me prakash ki gati kitni hoti hai?', opts:['3 × 10^6 m/s','3 × 10^7 m/s','3 × 10^8 m/s','3 × 10^9 m/s'], ans:2, exp:'Prakash ki gati nirvat me lagbhag 3 × 10^8 metre/second hoti hai.', subject:'Science', topic:'Physics', type:'practice', exam:'BPSC CCE', paper:'', year:''},
+  {q:'Bharat me GST kab lagu hua?', opts:['1 July 2016','1 January 2017','1 July 2017','1 April 2018'], ans:2, exp:'Goods and Services Tax (GST) 1 July 2017 se lagu hua.', subject:'Economy', topic:'Taxation', type:'practice', exam:'BPSC CCE', paper:'', year:''},
+  {q:'BPSC CCE Prelims me kul kitne prashn hote hain?', opts:['100','120','150','200'], ans:2, exp:'Prelims me 150 prashn, 120 minute; sahi +1, galat −1/3, na chuna 0.', subject:'BPSC Pattern', topic:'Exam Pattern', type:'practice', exam:'BPSC CCE', paper:'', year:''},
+  {q:'Vaishali kis liye prasiddh hai?', opts:['Mughal kila','Duniya ke prachin ganatantraon me se ek','Sabse bada mandir','Pehla university'], ans:1, exp:'Vaishali (Lichchhavi ganatantra) ko duniya ke pehle ganatantraon me se ek mana jata hai.', subject:'History', topic:'Ancient India', type:'practice', exam:'BPSC CCE', paper:'', year:''}
+];
+var PRACTICE_SAMPLE_PYQ = [
+  {q:'Vikramshila Vishwavidyalaya kis jile me sthit tha?', opts:['Nalanda','Bhagalpur','Patna','Gaya'], ans:1, exp:'Vikramshila ki sthapana Pal shasak Dharmapala ne ki thi; ye Bhagalpur jile me hai. (Sample PYQ. Asli PYQ Admin se add karein.)', subject:'History', topic:'Bihar History', type:'pyq', exam:'BPSC CCE', paper:'Prelims', year:'Sample'},
+  {q:'Madhubani chitrakala kis kshetra se judi hai?', opts:['Magadh','Mithilanchal','Anga','Vajji'], ans:1, exp:'Madhubani (Mithila) painting Mithilanchal, Darbhanga, Madhubani kshetra ki kala hai. (Sample PYQ.)', subject:'History', topic:'Art & Culture', type:'pyq', exam:'BPSC CCE', paper:'Prelims', year:'Sample'},
+  {q:'1857 ki kranti me Bihar ke neta kaun the?', opts:['Mangal Pandey','Veer Kunwar Singh','Tatya Tope','Rani Lakshmibai'], ans:1, exp:'Veer Kunwar Singh ne 1857 me Arrah (Bhojpur) se angrezon se ladai ladi thi. (Sample PYQ.)', subject:'History', topic:'Freedom Struggle', type:'pyq', exam:'BPSC CCE', paper:'Prelims', year:'Sample'}
+];
+var PRACTICE_SAMPLE_TESTS = [
+  {id:'sample-test-1', title:'Sample Mock Test (BPSC Prelims Pattern)', exam:'BPSC CCE', mins:15, qCount:12, subject:'', marks:1, neg:0.33, sample:true}
+];
+var pqBank = [], pqTests = [], pqCA = [], pqCloudOK = false, pqLoaded = false, pqShowSamples = true, pqDailyCount = 10, pqLastLoad = 0;
+var QZ = null;
+
+function pqEl(id){ return document.getElementById(id); }
+function pqShuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function pqDayOfYear(){ var n=new Date(); var s=new Date(n.getFullYear(),0,0); return Math.floor((n-s)/86400000); }
+
+async function loadPracticeData(force){
+  if(pqLoaded && !force && (Date.now()-pqLastLoad)<60000) { renderPracticeAll(); return; }
+  pqBank = []; pqTests = []; pqCA = []; pqCloudOK = false;
+  var cloudQs = [], cloudTests = [], cloudCA = [];
+  try{
+    if(typeof firestoreOn==='function' && firestoreOn() && typeof db!=='undefined' && db){
+      var s1 = await db.collection('practiceQuestions').get();
+      s1.forEach(function(d){ var x=d.data(); x.id=d.id; cloudQs.push(x); });
+      var s2 = await db.collection('mockTests').get();
+      s2.forEach(function(d){ var x=d.data(); x.id=d.id; cloudTests.push(x); });
+      var s3 = await db.collection('caArticles').get();
+      s3.forEach(function(d){ var x=d.data(); x.id=d.id; cloudCA.push(x); });
+      pqCloudOK = true;
+      try{ var cs = await db.collection('config').doc('practice').get(); if(cs.exists){ var c=cs.data(); if(c.showSamples===false) pqShowSamples=false; if(c.dailyCount) pqDailyCount=parseInt(c.dailyCount)||10; } }catch(e){}
+    }
+  }catch(e){ pqCloudOK = false; }
+  if(pqShowSamples){ pqBank = PRACTICE_SAMPLE_QS.map(function(q,i){ var x={}; for(var k in q) x[k]=q[k]; x.id='sample-q'+i; return x; }).concat(PRACTICE_SAMPLE_PYQ.map(function(q,i){ var x={}; for(var k in q) x[k]=q[k]; x.id='sample-pyq'+i; return x; })); pqTests = PRACTICE_SAMPLE_TESTS.slice(); }
+  pqBank = pqBank.concat(cloudQs); pqTests = pqTests.concat(cloudTests); pqCA = cloudCA;
+  pqLoaded = true; pqLastLoad = Date.now();
+  var note = pqEl('practiceCloudNote'); if(note) note.classList.toggle('hidden', pqCloudOK);
+  updatePracticeCounts(); renderPracticeAll();
+}
+function practiceQs(){ return pqBank.filter(function(q){ return q.type==='practice'; }); }
+function pyqQs(){ return pqBank.filter(function(q){ return q.type==='pyq'; }); }
+function caQs(){ return pqBank.filter(function(q){ return q.type==='ca'; }); }
+
+function updatePracticeCounts(){
+  var q = practiceQs().length, p = pyqQs().length, t = pqTests.length;
+  var c = pqEl('practiceCounts'); if(c) c.textContent = q+' questions • '+t+' tests • '+p+' PYQ';
+  [['promoQCount', q], ['promoTCount', t], ['promoPYQCount', p]].forEach(function(p2){ var el=pqEl(p2[0]); if(el) el.textContent = p2[1]; });
+}
+
+function openPractice(){
+  loadPracticeData(false);
+  var v=pqEl('practiceView'); if(!v) return; v.classList.remove('hidden'); document.body.style.overflow='hidden'; window.scrollTo(0,0);
+  showPracticeTab('daily');
+}
+function closePractice(){ var v=pqEl('practiceView'); if(v) v.classList.add('hidden'); document.body.style.overflow=''; stopQuizTimer(); }
+function showPracticeTab(tab){
+  ['daily','subjects','tests','pyq','ca','leaderboard','progress'].forEach(function(t){ var el=pqEl('ptab-'+t); if(el) el.classList.toggle('hidden', t!==tab); });
+  document.querySelectorAll('.practice-tab').forEach(function(b){ b.classList.toggle('active', b.dataset.ptab===tab); });
+  var q=pqEl('quizBox'); if(q) q.classList.add('hidden'); var r=pqEl('resultBox'); if(r) r.classList.add('hidden');
+  if(tab==='daily') renderDaily(); if(tab==='subjects') renderSubjects(); if(tab==='tests') renderTests();
+  if(tab==='pyq') renderPYQ(); if(tab==='ca') renderCA(); if(tab==='leaderboard') renderBoard(); if(tab==='progress') renderProgress();
+}
+function renderPracticeAll(){ if(!pqEl('practiceView') || pqEl('practiceView').classList.contains('hidden')) { updatePracticeCounts(); return; } var cur='daily'; document.querySelectorAll('.practice-tab').forEach(function(b){ if(b.classList.contains('active')) cur=b.dataset.ptab; }); showPracticeTab(cur); }
+
+function renderDaily(){
+  var box=pqEl('dailyBox'); if(!box) return;
+  var list=practiceQs(); var n=pqDailyCount;
+  if(!list.length){ box.innerHTML='<p class="text-sm text-gray-500">Abhi koi practice question nahi hai. Admin Tab 7 se questions add karein.</p>'; return; }
+  var start=(pqDayOfYear()*n)%list.length, set=[];
+  for(var i=0;i<Math.min(n,list.length);i++) set.push(list[(start+i)%list.length]);
+  var d=new Date();
+  box.innerHTML='<div class="flex flex-wrap items-center gap-3"><div class="flex-1 min-w-[200px]"><p class="font-semibold text-sm">'+esc(d.toLocaleDateString('en-IN',{weekday:'long', day:'numeric', month:'long', year:'numeric'}))+' ka set: '+set.length+' questions</p><p class="text-xs text-gray-500 mt-1">Har sawaal ke baad sahi jawab aur vyakhya milegi. Score is browser me save hoga.</p></div><button onclick="startDailyQuiz()" class="gold-btn rounded-full px-5 py-2.5 text-sm font-semibold">Start Daily Practice</button></div>';
+  box._dailySet=set;
+}
+function startDailyQuiz(){
+  var box=pqEl('dailyBox'); var set=(box && box._dailySet) || practiceQs().slice(0,pqDailyCount);
+  if(!set.length){ toast('Abhi koi practice question nahi hai.', false); return; }
+  startQuiz(set, {title:'Daily Practice: '+new Date().toLocaleDateString('en-IN'), mode:'practice', exam:'BPSC CCE', subject:''});
+}
+function renderSubjects(){
+  var box=pqEl('subjectBox'); if(!box) return;
+  var list=practiceQs(); if(!list.length){ box.innerHTML='<p class="text-sm text-gray-500">Abhi koi practice question nahi hai.</p>'; return; }
+  var groups={}; list.forEach(function(q){ var s=q.subject||'General'; (groups[s]=groups[s]||[]).push(q); });
+  var html='<div class="grid sm:grid-cols-2 gap-3">';
+  Object.keys(groups).sort().forEach(function(s){
+    html+='<div class="border border-[rgba(212,175,55,.35)] rounded-2xl p-4 flex items-center gap-3"><div class="flex-1"><p class="font-semibold text-sm">'+esc(s)+'</p><p class="text-xs text-gray-500 mt-0.5">'+groups[s].length+' questions</p></div><button onclick="startSubjectQuiz(\''+esc(s).replace(/'/g,"\\'")+'\')" class="outline-btn rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap">Practice karein</button></div>';
+  });
+  box.innerHTML=html+'</div>';
+}
+function startSubjectQuiz(subject){
+  var list=practiceQs().filter(function(q){ return (q.subject||'General')===subject; });
+  if(!list.length){ toast('Is subject me koi question nahi hai.', false); return; }
+  startQuiz(pqShuffle(list), {title:subject+' Practice', mode:'practice', exam:'BPSC CCE', subject:subject});
+}
+function renderTests(){
+  var box=pqEl('testBox'); if(!box) return;
+  if(!pqTests.length){ box.innerHTML='<p class="text-sm text-gray-500">Abhi koi mock test nahi hai. Admin Tab 7 se test banayein.</p>'; return; }
+  var html='<div class="grid sm:grid-cols-2 gap-3">';
+  pqTests.forEach(function(t){
+    html+='<div class="border border-[rgba(212,175,55,.35)] rounded-2xl p-4"><p class="font-semibold text-sm">'+esc(t.title)+'</p><p class="text-xs text-gray-500 mt-1">'+esc(t.exam||'BPSC CCE')+' • '+(t.qCount||'—')+' questions • '+(t.mins||30)+' min • sahi +'+(t.marks||1)+' / galat −'+(t.neg==null?0.33:t.neg)+'</p><button onclick="startTestById(\''+esc(String(t.id)).replace(/'/g,"\\'")+'\')" class="gold-btn rounded-full px-4 py-2 text-xs font-semibold mt-3">Start Test</button></div>';
+  });
+  box.innerHTML=html+'</div>';
+}
+function startTestById(id){
+  var t=null; pqTests.forEach(function(x){ if(String(x.id)===String(id)) t=x; });
+  if(!t){ toast('Test nahi mila.', false); return; }
+  var pool=practiceQs();
+  if(t.subject) pool=pool.filter(function(q){ return (q.subject||'General')===t.subject; });
+  if(t.qIds && t.qIds.length){ var byId={}; pool.forEach(function(q){ byId[String(q.id)]=q; }); pool=t.qIds.map(function(i){ return byId[String(i)]; }).filter(Boolean); }
+  else pool=pqShuffle(pool).slice(0, t.qCount||10);
+  if(!pool.length){ toast('Is test ke liye koi question nahi mila.', false); return; }
+  startQuiz(pool, {title:t.title, mode:'test', exam:t.exam||'BPSC CCE', mins:t.mins||30, marks:(t.marks==null?1:t.marks), neg:(t.neg==null?0.33:t.neg), subject:t.subject||'', testId:t.id});
+}
+function renderPYQ(){
+  var box=pqEl('pyqBox'); if(!box) return;
+  var ex=pqEl('pyqExam').value, yr=pqEl('pyqYear').value;
+  var years=[]; pyqQs().forEach(function(q){ if(q.year && years.indexOf(String(q.year))<0) years.push(String(q.year)); });
+  var ys=pqEl('pyqYear'); var cur=ys.value;
+  ys.innerHTML='<option value="">Sabhi Saal</option>'+years.sort().map(function(y){ return '<option'+(y===cur?' selected':'')+'>'+esc(y)+'</option>'; }).join('');
+  var list=pyqQs().filter(function(q){ return (!ex || q.exam===ex) && (!yr || String(q.year)===yr); });
+  if(!list.length){ box.innerHTML='<p class="text-sm text-gray-500">Is filter me koi PYQ nahi hai. Admin Tab 7 se PYQ add karein (type: PYQ, exam + year bharein).</p>'; }
+  else{
+    var html='<div class="space-y-3">';
+    list.forEach(function(q,i){
+      html+='<div class="border border-[rgba(212,175,55,.3)] rounded-2xl p-4"><p class="text-sm font-medium">'+(i+1)+'. '+esc(q.q)+'</p><p class="text-[11px] text-gray-500 mt-1">'+esc(q.exam||'')+(q.paper?' • '+esc(q.paper):'')+(q.year?' • '+esc(String(q.year)):'')+(q.topic?' • '+esc(q.topic):'')+'</p><div class="flex flex-wrap gap-2 mt-2">'+q.opts.map(function(o,j){ return '<span class="text-xs px-2.5 py-1 rounded-full border '+(j===q.ans?'bg-green-50 border-green-300 font-semibold':'border-gray-200')+'">'+esc('ABCD'[j]+'. '+o)+'</span>'; }).join('')+'</div>'+(q.exp?'<p class="text-xs text-gray-600 mt-2">Vyakhya: '+esc(q.exp)+'</p>':'')+'</div>';
+    });
+    box.innerHTML=html+'</div>';
+  }
+  var topics={}; pyqQs().forEach(function(q){ var t=q.topic||'General'; topics[t]=(topics[t]||0)+1; });
+  var rows=Object.keys(topics).sort(function(a,b){ return topics[b]-topics[a]; });
+  pqEl('pyqTopics').innerHTML = rows.length ? '<table class="w-full text-sm"><thead><tr class="text-left text-xs text-gray-500"><th class="py-2 pr-3">Topic</th><th class="py-2">Kitni baar</th></tr></thead><tbody>'+rows.map(function(t){ return '<tr class="border-t border-[rgba(212,175,55,.2)]"><td class="py-2 pr-3">'+esc(t)+'</td><td class="py-2 font-semibold">'+topics[t]+'</td></tr>'; }).join('')+'</tbody></table>' : '<p class="text-sm text-gray-500">Abhi koi PYQ nahi hai. Topic table PYQ add hote hi ban jayega.</p>';
+  box._pyqList=list;
+}
+function startPYQQuiz(){
+  var box=pqEl('pyqBox'); var list=(box && box._pyqList) || pyqQs();
+  if(!list.length){ toast('Is filter me koi PYQ nahi hai.', false); return; }
+  startQuiz(list.slice(0,20), {title:'PYQ Practice', mode:'practice', exam:'BPSC CCE', subject:''});
+}
+function renderCA(){
+  var box=pqEl('caBox'); if(!box) return;
+  if(!pqCA.length){ box.innerHTML='<p class="text-sm text-gray-500">Abhi koi Current Affairs article nahi hai. Admin Tab 7 se article add karein, phir usi article ke quiz questions (type: CA) add karein.</p>'; return; }
+  var html='<div class="space-y-4">';
+  pqCA.slice().sort(function(a,b){ return String(b.date||'').localeCompare(String(a.date||'')); }).forEach(function(a){
+    var qs=caQs().filter(function(q){ return String(q.articleId||'')===String(a.id); });
+    html+='<div class="border border-[rgba(212,175,55,.35)] rounded-2xl p-4"><p class="font-semibold text-sm">'+esc(a.title)+'</p><p class="text-[11px] text-gray-500 mt-0.5">'+esc(a.date||'')+'</p><p class="text-sm text-gray-600 mt-2 whitespace-pre-line">'+esc(a.body||'')+'</p>'+(qs.length?'<button onclick="startCAQuiz(\''+esc(String(a.id)).replace(/'/g,"\\'")+'\')" class="outline-btn rounded-full px-4 py-2 text-xs font-semibold mt-3">Is par Quiz dein ('+qs.length+' Qs)</button>':'<p class="text-xs text-gray-500 mt-3">Is article ka quiz abhi nahi hai.</p>')+'</div>';
+  });
+  box.innerHTML=html+'</div>';
+}
+function startCAQuiz(articleId){
+  var list=caQs().filter(function(q){ return String(q.articleId||'')===String(articleId); });
+  if(!list.length){ toast('Is article ka quiz abhi nahi hai.', false); return; }
+  startQuiz(list, {title:'Current Affairs Quiz', mode:'practice', exam:'BPSC CCE', subject:'Current Affairs'});
+}
+async function renderBoard(){
+  var box=pqEl('boardBox'); if(!box) return;
+  box.innerHTML='<p class="text-sm text-gray-500">Leaderboard load ho raha hai…</p>';
+  var rows=[];
+  try{
+    if(typeof firestoreOn==='function' && firestoreOn() && typeof db!=='undefined' && db){
+      var s=await db.collection('practiceScores').get();
+      s.forEach(function(d){ var x=d.data(); rows.push(x); });
+    }
+  }catch(e){}
+  rows.sort(function(a,b){ return (b.pct-a.pct) || (b.score-a.score); });
+  rows=rows.slice(0,20);
+  var mine=null; try{ var h=JSON.parse(localStorage.getItem('msp_practice_history_v1')||'[]'); var best=null; h.forEach(function(x){ if(!best || x.pct>best.pct) best=x; }); mine=best; }catch(e){}
+  var html='';
+  if(mine) html+='<p class="text-xs text-gray-600 mb-3">Aapka best (is browser me): <strong>'+esc(mine.title)+': '+mine.score+'/'+mine.total+' ('+mine.pct+'%)</strong></p>';
+  if(!rows.length) html+='<p class="text-sm text-gray-500">Abhi koi score save nahi hua. Koi test ya quiz dein aur result par apna naam save karein.</p>';
+  else html+='<div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr class="text-left text-xs text-gray-500"><th class="py-2 pr-3">#</th><th class="py-2 pr-3">Naam</th><th class="py-2 pr-3">Test</th><th class="py-2 pr-3">Score</th><th class="py-2">%</th></tr></thead><tbody>'+rows.map(function(r,i){ return '<tr class="border-t border-[rgba(212,175,55,.2)]"><td class="py-2 pr-3 font-semibold">'+(i+1)+'</td><td class="py-2 pr-3">'+esc(r.name||'Guest')+'</td><td class="py-2 pr-3">'+esc(r.test||'')+'</td><td class="py-2 pr-3">'+r.score+'/'+r.total+'</td><td class="py-2 font-semibold">'+r.pct+'%</td></tr>'; }).join('')+'</tbody></table></div>';
+  box.innerHTML=html;
+}
+function pqHistory(){ try{ return JSON.parse(localStorage.getItem('msp_practice_history_v1')||'[]'); }catch(e){ return []; } }
+function pqPushHistory(x){ try{ var h=pqHistory(); h.unshift(x); localStorage.setItem('msp_practice_history_v1', JSON.stringify(h.slice(0,50))); }catch(e){} }
+function renderProgress(){
+  var box=pqEl('progressBox'); if(!box) return;
+  var h=pqHistory();
+  if(!h.length){ box.innerHTML='<p class="text-sm text-gray-500">Abhi koi attempt nahi hai. Daily Practice ya koi Mock Test dein. Yahan aapki pragati dikhegi.</p>'; return; }
+  var tq=0, tc=0, subj={};
+  h.forEach(function(x){ tq+=x.total; tc+=x.correct; if(x.subject){ subj[x.subject]=subj[x.subject]||{c:0,t:0}; subj[x.subject].c+=x.correct; subj[x.subject].t+=x.total; } });
+  var html='<div class="grid grid-cols-3 gap-3"><div class="glass rounded-2xl p-4 text-center"><div class="font-serif font-bold text-2xl">'+h.length+'</div><div class="text-[11px] text-gray-500">Attempts</div></div><div class="glass rounded-2xl p-4 text-center"><div class="font-serif font-bold text-2xl">'+tq+'</div><div class="text-[11px] text-gray-500">Questions</div></div><div class="glass rounded-2xl p-4 text-center"><div class="font-serif font-bold text-2xl text-[#C59B27]">'+(tq?Math.round(tc/tq*100):0)+'%</div><div class="text-[11px] text-gray-500">Accuracy</div></div></div>';
+  var subs=Object.keys(subj);
+  if(subs.length) html+='<h4 class="font-semibold text-sm mt-5">Subject-wise accuracy</h4><div class="mt-2 space-y-2">'+subs.map(function(s){ var p=Math.round(subj[s].c/subj[s].t*100); return '<div><div class="flex justify-between text-xs"><span>'+esc(s)+'</span><span class="font-semibold">'+p+'% ('+subj[s].c+'/'+subj[s].t+')</span></div><div class="h-2 bg-[#F5EFE6] rounded-full mt-1 overflow-hidden"><div class="h-full bg-[#C59B27] rounded-full" style="width:'+p+'%"></div></div></div>'; }).join('')+'</div>';
+  html+='<h4 class="font-semibold text-sm mt-5">Haal ke attempts</h4><div class="mt-2 space-y-2">'+h.slice(0,10).map(function(x){ return '<div class="flex justify-between gap-2 text-xs border border-[rgba(212,175,55,.25)] rounded-xl px-3 py-2"><span>'+esc(x.title)+' • '+esc(x.date)+'</span><span class="font-semibold whitespace-nowrap">'+x.score+'/'+x.total+' ('+x.pct+'%)</span></div>'; }).join('')+'</div>';
+  box.innerHTML=html;
+}
+
+/* ---------- Quiz engine ---------- */
+function startQuiz(list, opts){
+  stopQuizTimer();
+  QZ={ list:list.slice(), idx:0, answers:{}, mode:opts.mode||'practice', title:opts.title||'Practice', exam:opts.exam||'BPSC CCE', mins:opts.mins||0, marks:(opts.marks==null?1:opts.marks), neg:(opts.neg==null?0.33:opts.neg), subject:opts.subject||'', testId:opts.testId||'', startedAt:Date.now(), remain:(opts.mins||0)*60 };
+  ['daily','subjects','tests','pyq','ca','leaderboard','progress'].forEach(function(t){ var el=pqEl('ptab-'+t); if(el) el.classList.add('hidden'); });
+  var r=pqEl('resultBox'); if(r) r.classList.add('hidden');
+  var qb=pqEl('quizBox'); if(qb) qb.classList.remove('hidden');
+  pqEl('quizTitle').textContent=QZ.title;
+  pqEl('quizMeta').textContent=QZ.exam+' • '+QZ.list.length+' questions • sahi +'+QZ.marks+' / galat −'+QZ.neg+(QZ.mode==='test'?' • exam mode':' • practice mode');
+  var tm=pqEl('quizTimer');
+  if(QZ.mode==='test' && QZ.remain>0){ tm.classList.remove('hidden'); tm.textContent=quizTimerText(); QZ.timerId=setInterval(quizTick,1000); } else tm.classList.add('hidden');
+  renderQuizQ();
+  if(qb && qb.scrollIntoView) qb.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function quizTimerText(){ var m=Math.floor(QZ.remain/60), s=QZ.remain%60; return '⏱ '+(m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
+function quizTick(){
+  if(!QZ) return; QZ.remain--;
+  var tm=pqEl('quizTimer'); if(tm) tm.textContent=quizTimerText();
+  if(QZ.remain<=0){ stopQuizTimer(); toast('Time khatm. Test submit ho gaya.'); submitQuiz(true); }
+}
+function stopQuizTimer(){ if(QZ && QZ.timerId){ clearInterval(QZ.timerId); QZ.timerId=null; } }
+function renderQuizQ(){
+  if(!QZ) return;
+  var q=QZ.list[QZ.idx];
+  pqEl('quizProg').style.width=Math.round(((QZ.idx)/QZ.list.length)*100)+'%';
+  var pal=pqEl('quizPalette');
+  pal.innerHTML=QZ.list.map(function(_,i){
+    var a=QZ.answers[i];
+    var cls=i===QZ.idx?'bg-[#C59B27] text-white border-[#C59B27]':(a!=null?'bg-green-50 border-green-300':'bg-white border-gray-200');
+    return '<button onclick="quizJump('+i+')" class="w-8 h-8 rounded-lg border text-xs font-semibold '+cls+'">'+(i+1)+'</button>';
+  }).join('');
+  pqEl('quizQ').innerHTML='<p class="text-[11px] font-semibold text-[#9A7B1A]">Question '+(QZ.idx+1)+' / '+QZ.list.length+(q.subject?' • '+esc(q.subject):'')+(q.topic?' • '+esc(q.topic):'')+'</p><p class="font-medium text-base mt-2">'+esc(q.q)+'</p>';
+  var opts=q.opts.concat(['Not Attempted (E)']);
+  pqEl('quizOpts').innerHTML=opts.map(function(o,i){
+    var sel=QZ.answers[QZ.idx]===i;
+    var locked=(QZ.mode==='practice' && QZ.answers[QZ.idx]!=null);
+    var cls=sel?'border-[#C59B27] bg-[#F5EFE6] font-semibold':'border-gray-200 bg-white';
+    if(locked && i===q.ans) cls='border-green-500 bg-green-50 font-semibold';
+    else if(locked && sel && i!==q.ans) cls='border-red-400 bg-red-50';
+    return '<button '+(locked?'disabled':'')+' onclick="pickOpt('+i+')" class="text-left border rounded-2xl px-4 py-3 text-sm '+cls+'"><span class="font-bold mr-2">'+'ABCDE'[i]+'.</span>'+esc(o)+'</button>';
+  }).join('');
+  var ex=pqEl('quizExp');
+  if(QZ.mode==='practice' && QZ.answers[QZ.idx]!=null){
+    var a=QZ.answers[QZ.idx];
+    ex.classList.remove('hidden');
+    ex.innerHTML=(a===q.ans?'<strong class="text-green-700">Sahi jawab!</strong> ':'<strong class="text-red-600">Galat.</strong> Sahi jawab: <strong>'+'ABCD'[q.ans]+'</strong>. ')+(q.exp?esc(q.exp):'');
+  } else { ex.classList.add('hidden'); ex.innerHTML=''; }
+  pqEl('quizPrevBtn').style.visibility=QZ.idx>0?'visible':'hidden';
+  pqEl('quizNextBtn').textContent=QZ.idx===QZ.list.length-1?'Last Question ✓':'Next →';
+}
+function quizJump(i){ if(!QZ) return; QZ.idx=i; renderQuizQ(); }
+function quizPrev(){ if(!QZ) return; if(QZ.idx>0){ QZ.idx--; renderQuizQ(); } }
+function quizNext(){ if(!QZ) return; if(QZ.idx<QZ.list.length-1){ QZ.idx++; renderQuizQ(); } }
+function pickOpt(i){
+  if(!QZ) return;
+  QZ.answers[QZ.idx]=i;
+  renderQuizQ();
+}
+function submitQuiz(auto){
+  if(!QZ) return;
+  stopQuizTimer();
+  var correct=0, wrong=0, skipped=0;
+  QZ.list.forEach(function(q,i){
+    var a=QZ.answers[i];
+    if(a==null || a===4) skipped++;
+    else if(a===q.ans) correct++;
+    else wrong++;
+  });
+  var total=QZ.list.length;
+  var score=Math.round((correct*QZ.marks - wrong*QZ.neg)*100)/100;
+  var max=total*QZ.marks;
+  var pct=max>0?Math.round(score/max*100):0;
+  var secs=Math.round((Date.now()-QZ.startedAt)/1000);
+  var mins=Math.floor(secs/60);
+  pqEl('quizBox').classList.add('hidden');
+  var rb=pqEl('resultBox'); rb.classList.remove('hidden');
+  pqEl('resultSummary').innerHTML='<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">'
+    +'<div class="glass rounded-2xl p-4 text-center"><div class="font-serif font-bold text-2xl">'+score+' / '+max+'</div><div class="text-[11px] text-gray-500">Score</div></div>'
+    +'<div class="glass rounded-2xl p-4 text-center"><div class="font-serif font-bold text-2xl text-green-700">'+correct+'</div><div class="text-[11px] text-gray-500">Sahi</div></div>'
+    +'<div class="glass rounded-2xl p-4 text-center"><div class="font-serif font-bold text-2xl text-red-600">'+wrong+'</div><div class="text-[11px] text-gray-500">Galat (−'+QZ.neg+' each)</div></div>'
+    +'<div class="glass rounded-2xl p-4 text-center"><div class="font-serif font-bold text-2xl text-[#C59B27]">'+pct+'%</div><div class="text-[11px] text-gray-500">Accuracy • '+mins+'m '+(secs%60)+'s</div></div></div>'
+    +'<p class="text-xs text-gray-500 mt-3">Kul '+total+' questions • '+skipped+' chhode gaye (0 marks).</p>';
+  var rev='<div class="space-y-3">';
+  QZ.list.forEach(function(q,i){
+    var a=QZ.answers[i];
+    var st=(a==null||a===4)?'Chhoda gaya':(a===q.ans?'Sahi':'Galat');
+    var stc=(a==null||a===4)?'text-gray-500':(a===q.ans?'text-green-700':'text-red-600');
+    rev+='<div class="border border-[rgba(212,175,55,.3)] rounded-2xl p-4"><p class="text-sm font-medium">'+(i+1)+'. '+esc(q.q)+' <span class="text-xs font-bold '+stc+'">('+st+')</span></p><p class="text-xs mt-1">Aapka jawab: <strong>'+(a==null||a===4?'—':('ABCDE'[a]+'. '+esc(q.opts[a]||'')))+'</strong> • Sahi: <strong>'+'ABCD'[q.ans]+'. '+esc(q.opts[q.ans])+'</strong></p>'+(q.exp?'<p class="text-xs text-gray-600 mt-1">Vyakhya: '+esc(q.exp)+'</p>':'')+'</div>';
+  });
+  pqEl('resultReview').innerHTML=rev+'</div>';
+  pqEl('scoreSavedMsg').classList.add('hidden');
+  var nm=pqEl('scoreName'); try{ nm.value=localStorage.getItem('msp_practice_name')||''; }catch(e){}
+  pqPushHistory({title:QZ.title, score:score, total:max, correct:correct, pct:pct, date:new Date().toLocaleDateString('en-IN'), mode:QZ.mode, subject:QZ.subject});
+  QZ._result={score:score, total:max, pct:pct, correct:correct};
+  if(rb && rb.scrollIntoView) rb.scrollIntoView({behavior:'smooth', block:'start'});
+}
+async function saveScore(){
+  if(!QZ || !QZ._result) return;
+  var name=(pqEl('scoreName').value||'').trim()||'Guest';
+  try{ localStorage.setItem('msp_practice_name', name); }catch(e){}
+  var ok=false;
+  try{
+    if(typeof firestoreOn==='function' && firestoreOn() && typeof db!=='undefined' && db){
+      await db.collection('practiceScores').add({name:name, test:QZ.title, score:QZ._result.score, total:QZ._result.total, pct:QZ._result.pct, ts:new Date().toISOString()});
+      ok=true;
+    }
+  }catch(e){ toast('Score save nahi hua (cloud permission): '+e.message, false); return; }
+  if(ok){ pqEl('scoreSavedMsg').classList.remove('hidden'); toast('Score leaderboard me save ho gaya.'); }
+  else toast('Cloud off hai. Score sirf is browser ki history me save hua hai.', false);
+}
+function closeQuiz(){
+  stopQuizTimer(); QZ=null;
+  var qb=pqEl('quizBox'); if(qb) qb.classList.add('hidden');
+  var rb=pqEl('resultBox'); if(rb) rb.classList.add('hidden');
+  showPracticeTab('daily');
+}
+
+/* ---------- Admin Tab 7: Practice ---------- */
+function injectPracticeAdminTab(){
+  var tabRow=document.querySelector('.admin-tab') ? document.querySelector('.admin-tab').parentElement : null;
+  if(tabRow && !tabRow.querySelector('[data-atab="practice"]')){
+    var b=document.createElement('button');
+    b.setAttribute('onclick',"showAdminTab('practice')"); b.dataset.atab='practice';
+    b.className='admin-tab tab-btn rounded-full px-4 py-1.5 text-xs font-semibold border border-[rgba(212,175,55,.4)] bg-white';
+    b.textContent='Tab 7 • Practice (MCQ / Test / PYQ)'; tabRow.appendChild(b);
+  }
+  var adminPanel=pqEl('adminPanel');
+  var tabCustomers=pqEl('tab-customers');
+  if(adminPanel && tabCustomers && !pqEl('tab-practice')){
+    var d=document.createElement('div'); d.id='tab-practice'; d.className='hidden';
+    d.innerHTML='<div class="glass rounded-3xl p-5 mb-5"><h2 class="font-serif font-bold text-lg">Practice: MCQ, Mock Test, PYQ, Current Affairs</h2>'
+      +'<p class="text-[11px] text-gray-500 mt-1 leading-relaxed">Yahan se Daily Practice, Mock Test, PYQ aur Current Affairs ke questions add hote hain. Sab kuch Firestore me save hota hai aur turant website par dikhta hai. 12 sample practice questions + 3 sample PYQ pehle se built-in hain. Neeche <strong>Sample questions</strong> band karke sirf apne questions dikha sakte hain. Delete karne ke liye button do baar dabayein (pehli baar confirm maanga jayega).</p>'
+      +'<p class="text-[11px] font-semibold text-[#9A7B1A] mt-2" id="pqAdminCounts">…</p></div>'
+      +'<div class="glass rounded-3xl p-5 mb-5"><h3 class="font-semibold text-sm">1 • Question add karein (Practice / PYQ / CA)</h3><div class="grid sm:grid-cols-2 gap-3 mt-3">'
+      +'<div><label class="lbl">Type *</label><select id="pqQType" class="inp" onchange="togglePracticeAdminType()"><option value="practice">Practice MCQ</option><option value="pyq">PYQ (Previous Year Question)</option><option value="ca">Current Affairs Quiz</option></select></div>'
+      +'<div><label class="lbl">Exam</label><select id="pqQExam" class="inp"><option>BPSC CCE</option><option>BPSC TRE</option><option>BSSC CGL</option><option>Bihar Police</option></select></div>'
+      +'<div><label class="lbl">Paper / Stage</label><select id="pqQPaper" class="inp"><option value="">—</option><option>Prelims</option><option>Mains</option><option>Written</option></select></div>'
+      +'<div><label class="lbl">Year (PYQ ke liye, e.g. 2023)</label><input id="pqQYear" class="inp" placeholder="2023"></div>'
+      +'<div><label class="lbl">Subject *</label><input id="pqQSubject" class="inp" placeholder="e.g. History, Bihar Special, Polity"></div>'
+      +'<div><label class="lbl">Topic</label><input id="pqQTopic" class="inp" placeholder="e.g. Ancient India, Constitution"></div>'
+      +'<div class="sm:col-span-2"><label class="lbl">Question *</label><textarea id="pqQText" rows="2" class="inp" placeholder="Sawaal yahan likhein"></textarea></div>'
+      +'<div><label class="lbl">Option A *</label><input id="pqQOpt0" class="inp"></div><div><label class="lbl">Option B *</label><input id="pqQOpt1" class="inp"></div>'
+      +'<div><label class="lbl">Option C *</label><input id="pqQOpt2" class="inp"></div><div><label class="lbl">Option D *</label><input id="pqQOpt3" class="inp"></div>'
+      +'<div><label class="lbl">Sahi jawab *</label><select id="pqQAns" class="inp"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div>'
+      +'<div id="pqQArticleWrap" class="hidden"><label class="lbl">CA Article (sirf CA type ke liye)</label><select id="pqQArticle" class="inp"></select></div>'
+      +'<div class="sm:col-span-2"><label class="lbl">Vyakhya (explanation: har jawab ke baad dikhegi)</label><textarea id="pqQExp" rows="2" class="inp" placeholder="Sahi jawab kyun hai, 1-2 line me"></textarea></div>'
+      +'</div><button onclick="savePracticeQuestion()" class="gold-btn rounded-full px-5 py-2.5 text-sm font-semibold mt-4">Save Question</button></div>'
+      +'<div class="glass rounded-3xl p-5 mb-5"><h3 class="font-semibold text-sm">2 • Mock Test banayein</h3><p class="text-[11px] text-gray-500 mt-1">Test practice questions me se banega (subject chunein ya khaali chhoden, sab subjects). Timer aur marking BPSC pattern par hai.</p><div class="grid sm:grid-cols-3 gap-3 mt-3">'
+      +'<div><label class="lbl">Test Title *</label><input id="pqTTitle" class="inp" placeholder="e.g. BPSC Prelims Mock 1"></div>'
+      +'<div><label class="lbl">Exam</label><select id="pqTExam" class="inp"><option>BPSC CCE</option><option>BPSC TRE</option><option>BSSC CGL</option><option>Bihar Police</option></select></div>'
+      +'<div><label class="lbl">Time (minutes)</label><input id="pqTMin" type="number" min="5" max="300" class="inp" value="30"></div>'
+      +'<div><label class="lbl">Questions (kitne)</label><input id="pqTCount" type="number" min="1" max="150" class="inp" value="10"></div>'
+      +'<div><label class="lbl">Subject (khali = sab)</label><input id="pqTSubject" class="inp" placeholder="e.g. History"></div>'
+      +'<div><label class="lbl">Negative marking</label><input id="pqTNeg" type="number" step="0.01" min="0" max="1" class="inp" value="0.33"></div>'
+      +'</div><button onclick="saveMockTest()" class="gold-btn rounded-full px-5 py-2.5 text-sm font-semibold mt-4">Create Mock Test</button></div>'
+      +'<div class="glass rounded-3xl p-5 mb-5"><h3 class="font-semibold text-sm">3 • Current Affairs article add karein</h3><div class="grid sm:grid-cols-2 gap-3 mt-3">'
+      +'<div><label class="lbl">Article Title *</label><input id="pqCATitle" class="inp" placeholder="e.g. Bihar Budget 2026: khaas baatein"></div>'
+      +'<div><label class="lbl">Date</label><input id="pqCADate" type="date" class="inp"></div>'
+      +'<div class="sm:col-span-2"><label class="lbl">Article (chhota samachar, 3-6 line)</label><textarea id="pqCABody" rows="3" class="inp" placeholder="Samachar yahan likhein"></textarea></div>'
+      +'</div><button onclick="saveCAArticle()" class="gold-btn rounded-full px-5 py-2.5 text-sm font-semibold mt-4">Save Article</button><p class="text-[11px] text-gray-500 mt-2">Article ke quiz questions upar Section 1 se add karein. Type: Current Affairs Quiz chunein, phir article select karein.</p></div>'
+      +'<div class="glass rounded-3xl p-5 mb-5"><h3 class="font-semibold text-sm">4 • Bulk add: JSON Import / Export</h3><p class="text-[11px] text-gray-500 mt-1">Ek saath bahut saare questions add karne ka tareeka: neeche JSON paste karein aur Import dabayein. Pehle Template button se format dekhein. Export se abhi ke saare questions ka backup milega.</p><div class="mt-3"><textarea id="pqJSON" rows="6" class="inp font-mono !text-xs" placeholder=\'{"questions": [...]}\'></textarea></div><div class="flex gap-2 mt-3 flex-wrap"><button onclick="fillPracticeTemplate()" class="outline-btn rounded-full px-4 py-2 text-xs font-semibold">Template dikhayein</button><button onclick="importPracticeJSON()" class="gold-btn rounded-full px-4 py-2 text-xs font-semibold">Import karein</button><button onclick="exportPracticeJSON()" class="outline-btn rounded-full px-4 py-2 text-xs font-semibold">Export (backup)</button></div></div>'
+      +'<div class="glass rounded-3xl p-5 mb-5"><h3 class="font-semibold text-sm">5 • Settings</h3><div class="flex items-center gap-2 mt-3"><input type="checkbox" id="pqShowSamples" class="accent-[#C59B27] w-4 h-4" checked onchange="savePracticeSettings()"><label for="pqShowSamples" class="text-sm">Sample questions dikhayein (12 practice + 3 PYQ). Band karne par sirf aapke questions dikhenge</label></div><div class="flex items-center gap-2 mt-3"><label class="text-sm">Daily set size:</label><input id="pqDailyCount" type="number" min="5" max="25" class="inp !w-24" value="10" onchange="savePracticeSettings()"><span class="text-xs text-gray-500">questions roz</span></div></div>'
+      +'<div class="glass rounded-3xl p-5 mb-5"><h3 class="font-semibold text-sm">Manage: Questions, Tests, Articles</h3><div id="pqAdminLists" class="mt-3"></div></div>';
+    tabCustomers.parentElement.appendChild(d);
+  }
+  togglePracticeAdminType();
+}
+function togglePracticeAdminType(){
+  var t=pqEl('pqQType'); if(!t) return;
+  var w=pqEl('pqQArticleWrap'); if(w) w.classList.toggle('hidden', t.value!=='ca');
+  if(t.value==='ca'){
+    var sel=pqEl('pqQArticle');
+    if(sel) sel.innerHTML=pqCA.map(function(a){ return '<option value="'+esc(String(a.id))+'">'+esc(a.title)+'</option>'; }).join('') || '<option value="">(pehle article add karein)</option>';
+  }
+}
+function pqNeedCloud(){
+  if(typeof firestoreOn!=='function' || !firestoreOn() || typeof db==='undefined' || !db){ toast('Firestore Sync OFF hai ya Firebase connect nahi hai. Admin Tab 3 me Firebase config save karein aur Sync ON karein.', false); return false; }
+  return true;
+}
+async function savePracticeQuestion(){
+  if(!pqNeedCloud()) return;
+  var q=(pqEl('pqQText').value||'').trim();
+  var opts=[0,1,2,3].map(function(i){ return (pqEl('pqQOpt'+i).value||'').trim(); });
+  var subj=(pqEl('pqQSubject').value||'').trim();
+  if(!q || opts.some(function(o){ return !o; }) || !subj){ toast('Question, chaaro options aur Subject bharna zaroori hai.', false); return; }
+  var type=pqEl('pqQType').value;
+  var doc={ q:q, opts:opts, ans:parseInt(pqEl('pqQAns').value)||0, exp:(pqEl('pqQExp').value||'').trim(), subject:subj, topic:(pqEl('pqQTopic').value||'').trim(), type:type, exam:pqEl('pqQExam').value, paper:pqEl('pqQPaper').value, year:(pqEl('pqQYear').value||'').trim(), createdAt:new Date().toISOString() };
+  if(type==='ca') doc.articleId=pqEl('pqQArticle').value||'';
+  try{
+    await db.collection('practiceQuestions').add(doc);
+    toast('Question save ho gaya.');
+    ['pqQText','pqQTopic','pqQYear','pqQExp'].forEach(function(id){ pqEl(id).value=''; });
+    [0,1,2,3].forEach(function(i){ pqEl('pqQOpt'+i).value=''; });
+    loadPracticeData(true); renderPracticeAdmin();
+  }catch(e){ toast('Save nahi hua: '+e.message, false); }
+}
+async function saveMockTest(){
+  if(!pqNeedCloud()) return;
+  var title=(pqEl('pqTTitle').value||'').trim();
+  if(!title){ toast('Test Title bharna zaroori hai.', false); return; }
+  var doc={ title:title, exam:pqEl('pqTExam').value, mins:parseInt(pqEl('pqTMin').value)||30, qCount:parseInt(pqEl('pqTCount').value)||10, subject:(pqEl('pqTSubject').value||'').trim(), marks:1, neg:parseFloat(pqEl('pqTNeg').value)||0, createdAt:new Date().toISOString() };
+  try{ await db.collection('mockTests').add(doc); toast('Mock Test ban gaya.'); pqEl('pqTTitle').value=''; loadPracticeData(true); renderPracticeAdmin(); }
+  catch(e){ toast('Save nahi hua: '+e.message, false); }
+}
+async function saveCAArticle(){
+  if(!pqNeedCloud()) return;
+  var title=(pqEl('pqCATitle').value||'').trim();
+  var body=(pqEl('pqCABody').value||'').trim();
+  if(!title || !body){ toast('Article Title aur Article dono bharna zaroori hai.', false); return; }
+  try{ await db.collection('caArticles').add({title:title, date:pqEl('pqCADate').value||new Date().toISOString().slice(0,10), body:body, createdAt:new Date().toISOString()}); toast('Article save ho gaya. Ab Section 1 se iska quiz add karein.'); pqEl('pqCATitle').value=''; pqEl('pqCABody').value=''; loadPracticeData(true); renderPracticeAdmin(); }
+  catch(e){ toast('Save nahi hua: '+e.message, false); }
+}
+async function savePracticeSettings(){
+  var show=pqEl('pqShowSamples').checked;
+  var dc=parseInt(pqEl('pqDailyCount').value)||10;
+  pqShowSamples=show; pqDailyCount=dc;
+  if(pqNeedCloud()){
+    try{ await db.collection('config').doc('practice').set({showSamples:show, dailyCount:dc}, {merge:true}); toast('Practice settings save ho gayi.'); }catch(e){ toast('Settings save nahi hui: '+e.message, false); return; }
+  }
+  loadPracticeData(true);
+}
+function askDeletePractice(coll, id, btn){
+  if(btn.dataset.arm){ 
+    (async function(){
+      try{ await db.collection(coll).doc(id).delete(); toast('Delete ho gaya.'); loadPracticeData(true); renderPracticeAdmin(); }
+      catch(e){ toast('Delete nahi hua: '+e.message, false); }
+    })();
+    return;
+  }
+  btn.dataset.arm='1'; var old=btn.textContent; btn.textContent='Pakka delete karein?'; btn.classList.add('!bg-red-50','!border-red-300','!text-red-700');
+  setTimeout(function(){ delete btn.dataset.arm; btn.textContent=old; btn.classList.remove('!bg-red-50','!border-red-300','!text-red-700'); }, 4000);
+}
+function fillPracticeTemplate(){
+  pqEl('pqJSON').value=JSON.stringify({questions:[
+    {q:'Sample question?', opts:['A','B','C','D'], ans:0, exp:'Kyun sahi hai.', subject:'History', topic:'Ancient India', type:'practice', exam:'BPSC CCE', paper:'', year:''},
+    {q:'PYQ sample?', opts:['A','B','C','D'], ans:1, exp:'', subject:'History', topic:'Bihar History', type:'pyq', exam:'BPSC CCE', paper:'Prelims', year:'2023'}
+  ], tests:[
+    {title:'My Mock Test 1', exam:'BPSC CCE', mins:30, qCount:10, subject:'', marks:1, neg:0.33}
+  ]}, null, 2);
+}
+async function importPracticeJSON(){
+  if(!pqNeedCloud()) return;
+  var raw=(pqEl('pqJSON').value||'').trim();
+  if(!raw){ toast('Pehle JSON paste karein (Template button se format dekhein).', false); return; }
+  var data; try{ data=JSON.parse(raw); }catch(e){ toast('JSON galat hai: '+e.message, false); return; }
+  var qs=(data.questions||[]).slice(0,200), ts=data.tests||[];
+  var okQ=0, okT=0;
+  try{
+    for(var i=0;i<qs.length;i++){ var q=qs[i]; if(!q.q || !q.opts || q.opts.length!==4 || q.ans==null) continue; await db.collection('practiceQuestions').add({q:String(q.q), opts:q.opts.map(String), ans:parseInt(q.ans)||0, exp:String(q.exp||''), subject:String(q.subject||'General'), topic:String(q.topic||''), type:(q.type==='pyq'||q.type==='ca')?q.type:'practice', exam:String(q.exam||'BPSC CCE'), paper:String(q.paper||''), year:String(q.year||''), articleId:String(q.articleId||''), createdAt:new Date().toISOString()}); okQ++; }
+    for(var j=0;j<ts.length;j++){ var t=ts[j]; if(!t.title) continue; await db.collection('mockTests').add({title:String(t.title), exam:String(t.exam||'BPSC CCE'), mins:parseInt(t.mins)||30, qCount:parseInt(t.qCount)||10, subject:String(t.subject||''), marks:1, neg:(t.neg==null?0.33:parseFloat(t.neg)), createdAt:new Date().toISOString()}); okT++; }
+    toast('Import ho gaya: '+okQ+' questions, '+okT+' tests.');
+    pqEl('pqJSON').value=''; loadPracticeData(true); renderPracticeAdmin();
+  }catch(e){ toast('Import ruk gaya: '+e.message+' (jo save ho gaya wo reh gaya)', false); }
+}
+function exportPracticeJSON(){
+  var data={questions:pqBank.filter(function(q){ return String(q.id).indexOf('sample-')!==0; }).map(function(q){ var x={}; ['q','opts','ans','exp','subject','topic','type','exam','paper','year','articleId'].forEach(function(k){ if(q[k]!=null && q[k]!=='') x[k]=q[k]; }); return x; }), tests:pqTests.filter(function(t){ return !t.sample; }).map(function(t){ return {title:t.title, exam:t.exam, mins:t.mins, qCount:t.qCount, subject:t.subject||'', marks:t.marks, neg:t.neg}; })};
+  var blob=new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='practice-backup.json'; a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  toast('Backup download ho gaya.');
+}
+function renderPracticeAdmin(){
+  var c=pqEl('pqAdminCounts');
+  if(c) c.textContent='Cloud: '+practiceQs().length+' practice questions • '+pyqQs().length+' PYQ • '+caQs().length+' CA questions • '+pqTests.length+' tests • '+pqCA.length+' CA articles'+(pqShowSamples?' (sample questions alag se built-in hain)':'');
+  var ss=pqEl('pqShowSamples'); if(ss) ss.checked=pqShowSamples;
+  var dc=pqEl('pqDailyCount'); if(dc) dc.value=pqDailyCount;
+  var box=pqEl('pqAdminLists'); if(!box) return;
+  function row(q){
+    return '<div class="flex items-start gap-2 border-b border-[rgba(212,175,55,.2)] py-2"><div class="flex-1 min-w-0"><p class="text-xs font-medium">'+esc(q.q)+'</p><p class="text-[11px] text-gray-500">'+esc(q.type||'')+' • '+esc(q.subject||'')+(q.topic?' • '+esc(q.topic):'')+(q.year?' • '+esc(String(q.year)):'')+'</p></div><button onclick="askDeletePractice(\'practiceQuestions\',\''+esc(String(q.id)).replace(/'/g,"\\'")+'\',this)" class="outline-btn rounded-full px-3 py-1.5 text-[11px] font-semibold shrink-0">Delete</button></div>';
+  }
+  var cloudQs=pqBank.filter(function(q){ return String(q.id).indexOf('sample-')!==0; });
+  var html='<h4 class="font-semibold text-xs mt-1">Questions ('+cloudQs.length+')</h4>'+(cloudQs.length?cloudQs.slice(0,50).map(row).join(''):'<p class="text-xs text-gray-500">Abhi aapka koi question nahi hai. Sirf sample questions dikh rahe hain.</p>')+(cloudQs.length>50?'<p class="text-[11px] text-gray-500 mt-1">…aur '+(cloudQs.length-50)+' questions (pehle 50 dikhaye gaye).</p>':'');
+  html+='<h4 class="font-semibold text-xs mt-5">Mock Tests ('+pqTests.length+')</h4>'+pqTests.map(function(t){ return '<div class="flex items-start gap-2 border-b border-[rgba(212,175,55,.2)] py-2"><div class="flex-1 min-w-0"><p class="text-xs font-medium">'+esc(t.title)+'</p><p class="text-[11px] text-gray-500">'+esc(t.exam||'')+' • '+(t.qCount||'—')+' Qs • '+(t.mins||'—')+' min'+(t.sample?' • Sample (built-in)':'')+'</p></div>'+(t.sample?'':'<button onclick="askDeletePractice(\'mockTests\',\''+esc(String(t.id)).replace(/'/g,"\\'")+'\',this)" class="outline-btn rounded-full px-3 py-1.5 text-[11px] font-semibold shrink-0">Delete</button>')+'</div>'; }).join('');
+  html+='<h4 class="font-semibold text-xs mt-5">CA Articles ('+pqCA.length+')</h4>'+(pqCA.length?pqCA.map(function(a){ return '<div class="flex items-start gap-2 border-b border-[rgba(212,175,55,.2)] py-2"><div class="flex-1 min-w-0"><p class="text-xs font-medium">'+esc(a.title)+'</p><p class="text-[11px] text-gray-500">'+esc(a.date||'')+'</p></div><button onclick="askDeletePractice(\'caArticles\',\''+esc(String(a.id)).replace(/'/g,"\\'")+'\',this)" class="outline-btn rounded-full px-3 py-1.5 text-[11px] font-semibold shrink-0">Delete</button></div>'; }).join(''):'<p class="text-xs text-gray-500">Abhi koi article nahi hai.</p>');
+  box.innerHTML=html;
+}
+
+/* ---------- init ---------- */
+loadPracticeData(false);
+setTimeout(function(){ if(!pqLoaded || !pqCloudOK) loadPracticeData(true); }, 4000);
+setTimeout(function(){ injectPracticeAdminTab(); }, 1500);
+setTimeout(function(){ injectPracticeAdminTab(); }, 5000);
+
+</script>
 </body>
 </html>
