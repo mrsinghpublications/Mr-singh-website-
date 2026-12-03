@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Mr Singh Publications bookstore — Firestore security rules (v19.5.7)
+// Mr Singh Publications bookstore — Firestore security rules (v19.6.2)
 // ======================================================================
 // Ye file pehle repo me thi hi nahi — rules sirf Firebase Console me the.
 // v19.5.7 FIX: `coupons` collection ke liye koi rule nahi tha, isliye Admin
@@ -62,6 +62,29 @@ service cloud.firestore {
     // eBook requests (email se eBook maangne wale) — signed-in user.
     match /ebookRequests/{requestId} {
       allow read, write: if isSignedIn();
+    }
+
+    // Practice (v19.6.2) — MCQ / Mock Test / PYQ / Current Affairs.
+    // Questions, tests aur articles public content hain (books ki tarah) —
+    // sab padh sakte hain, sirf Admin likh sakta hai.
+    match /practiceQuestions/{questionId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /mockTests/{testId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /caArticles/{articleId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    // Leaderboard scores — sab padh sakte hain; signed-in user apna score
+    // likh sakta hai (create only), delete sirf Admin.
+    match /practiceScores/{scoreId} {
+      allow read: if true;
+      allow create: if isSignedIn();
+      allow delete: if isAdmin();
     }
   }
 }
