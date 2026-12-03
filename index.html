@@ -3703,8 +3703,10 @@ function pqDayOfYear(){ var n=new Date(); var s=new Date(n.getFullYear(),0,0); r
 
 async function loadPracticeData(force){
   if(pqLoaded && !force && (Date.now()-pqLastLoad)<60000) { renderPracticeAll(); return; }
-  pqBank = []; pqTests = []; pqCA = []; pqCloudOK = false;
+  // Pehli baar: sample bank turant dikhao taaki Practice khulte hi khaali na lage; cloud data aate hi merge hoga. Dobara load par purana bank tab tak dikhta rahega jab tak naya bank taiyaar na ho (khaali flash nahi).
+  if(!pqLoaded && pqShowSamples){ pqBank = PRACTICE_SAMPLE_QS.map(function(q,i){ var x={}; for(var k in q) x[k]=q[k]; x.id='sample-q'+i; return x; }).concat(PRACTICE_SAMPLE_PYQ.map(function(q,i){ var x={}; for(var k in q) x[k]=q[k]; x.id='sample-pyq'+i; return x; })); pqTests = PRACTICE_SAMPLE_TESTS.slice(); }
   var cloudQs = [], cloudTests = [], cloudCA = [];
+  var showSamples = pqShowSamples, dailyCount = pqDailyCount;
   try{
     if(typeof firestoreOn==='function' && firestoreOn() && typeof db!=='undefined' && db){
       var s1 = await db.collection('practiceQuestions').get();
@@ -3714,11 +3716,13 @@ async function loadPracticeData(force){
       var s3 = await db.collection('caArticles').get();
       s3.forEach(function(d){ var x=d.data(); x.id=d.id; cloudCA.push(x); });
       pqCloudOK = true;
-      try{ var cs = await db.collection('config').doc('practice').get(); if(cs.exists){ var c=cs.data(); if(c.showSamples===false) pqShowSamples=false; if(c.dailyCount) pqDailyCount=parseInt(c.dailyCount)||10; } }catch(e){}
+      try{ var cs = await db.collection('config').doc('practice').get(); if(cs.exists){ var c=cs.data(); if(c.showSamples===false) showSamples=false; if(c.dailyCount) dailyCount=parseInt(c.dailyCount)||10; } }catch(e){}
     }
   }catch(e){ pqCloudOK = false; }
-  if(pqShowSamples){ pqBank = PRACTICE_SAMPLE_QS.map(function(q,i){ var x={}; for(var k in q) x[k]=q[k]; x.id='sample-q'+i; return x; }).concat(PRACTICE_SAMPLE_PYQ.map(function(q,i){ var x={}; for(var k in q) x[k]=q[k]; x.id='sample-pyq'+i; return x; })); pqTests = PRACTICE_SAMPLE_TESTS.slice(); }
-  pqBank = pqBank.concat(cloudQs); pqTests = pqTests.concat(cloudTests); pqCA = cloudCA;
+  var newBank = [], newTests = [];
+  if(showSamples){ newBank = PRACTICE_SAMPLE_QS.map(function(q,i){ var x={}; for(var k in q) x[k]=q[k]; x.id='sample-q'+i; return x; }).concat(PRACTICE_SAMPLE_PYQ.map(function(q,i){ var x={}; for(var k in q) x[k]=q[k]; x.id='sample-pyq'+i; return x; })); newTests = PRACTICE_SAMPLE_TESTS.slice(); }
+  pqBank = newBank.concat(cloudQs); pqTests = newTests.concat(cloudTests); pqCA = cloudCA;
+  pqShowSamples = showSamples; pqDailyCount = dailyCount;
   pqLoaded = true; pqLastLoad = Date.now();
   var note = pqEl('practiceCloudNote'); if(note) note.classList.toggle('hidden', pqCloudOK);
   updatePracticeCounts(); renderPracticeAll();
