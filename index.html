@@ -202,7 +202,7 @@
       <div class="flex-1">
         <span class="inline-flex items-center gap-2 text-[11px] font-bold tracking-widest uppercase text-[#9A7B1A] bg-[rgba(212,175,55,.12)] border border-[rgba(212,175,55,.35)] rounded-full px-3 py-1"><i class="fa-solid fa-clipboard-question"></i>Free Practice • BPSC</span>
         <h2 class="font-serif font-bold text-2xl sm:text-3xl mt-3">Practice karein, exam jaisa feel payein.</h2>
-        <p class="text-sm text-gray-600 mt-2 max-w-xl">Daily MCQ set, subject-wise practice, timer wale mock tests (sahi +1, galat −1/3), previous year questions aur current affairs quiz. Sab free, bina login ke. Har jawab ke baad vyakhya milegi.</p>
+        <p class="text-sm text-gray-600 mt-2 max-w-xl">Daily MCQ set, subject-wise practice, timer wale mock tests (sahi +1, galat −1/3), previous year questions aur current affairs quiz. Sab free hai, login ke baad. Har jawab ke baad vyakhya milegi.</p>
         <div class="flex flex-wrap gap-x-6 gap-y-2 mt-4 text-xs text-gray-600">
           <span><strong id="promoQCount" class="font-serif text-base text-[#1E1E1E]">–</strong> practice questions</span>
           <span><strong id="promoTCount" class="font-serif text-base text-[#1E1E1E]">–</strong> mock tests</span>
@@ -498,6 +498,10 @@
               <div><label class="lbl">Service ID</label><input id="sEmailJsService" class="inp" placeholder="service_…"></div>
               <div><label class="lbl">Template ID</label><input id="sEmailJsTemplate" class="inp" placeholder="template_…"></div>
             </div>
+            <p class="text-[11px] text-gray-500 mt-2">Password reset OTP ke liye alag template: EmailJS me naya Template banayein jisme variables <code>to_email</code>, <code>to_name</code> aur <code>otp</code> hon, aur uska Template ID yahan daalein. Iske bina Forgot Password ka email OTP nahi jayega.</p>
+            <div class="grid sm:grid-cols-3 gap-3 mt-2">
+              <div><label class="lbl">OTP Template ID (password reset)</label><input id="sEmailOtpTemplate" class="inp" placeholder="template_…"></div>
+            </div>
           </div>
           <button class="gold-btn w-full rounded-full py-3 text-sm font-semibold"><i class="fa-solid fa-floppy-disk mr-2"></i>Save Payment Settings</button>
         </form>
@@ -550,9 +554,9 @@
       <div class="flex items-center gap-3"><img src="logo.png" alt="Mr Singh Publications" class="h-11 w-auto object-contain" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="crest-fallback h-11 w-11 rounded-full" style="background:linear-gradient(135deg,#D4AF37,#9A7B1A)"><svg width="28" height="28" viewBox="0 0 64 64" fill="none"><path d="M32 6 L38 14 L46 10 L44 20 L52 24 L44 28 L46 38 L38 34 L32 42 L26 34 L18 38 L20 28 L12 24 L20 20 L18 10 L26 14 Z" fill="#fff"/><text x="32" y="56" text-anchor="middle" font-family="Georgia" font-size="11" font-weight="bold" fill="#fff">MS</text></svg></span><div><h3 class="font-serif font-bold text-xl leading-tight">Welcome, Reader</h3><p class="text-[11px] text-gray-500">Mr Singh Publications • Good Books | Greater Minds</p></div></div>
       <button onclick="closeModal('authModal')" class="w-8 h-8 rounded-full bg-white border border-[rgba(212,175,55,.4)] shrink-0"><i class="fa-solid fa-xmark"></i></button>
     </div>
-    <p id="authModeBadge" class="text-[11px] font-bold mt-3 inline-block bg-[#F5EFE6] border border-[rgba(212,175,55,.4)] text-[#7A5E10] rounded-full px-3 py-1">Demo Mode: OTP is shown in a gold toast</p>
+    <p id="authModeBadge" class="text-[11px] font-bold mt-3 inline-block bg-[#F5EFE6] border border-[rgba(212,175,55,.4)] text-[#7A5E10] rounded-full px-3 py-1">Demo Mode: verification OTP is shown in a gold toast</p>
     <div id="fbDiag" class="hidden bg-[#F5EFE6] border border-[rgba(212,175,55,.4)] rounded-2xl p-3 mt-3 text-xs leading-relaxed"></div>
-    <p class="text-[11px] text-gray-400 mt-2">Gmail users: sign in with Google. Mobile users: sign in with the OTP sent to your phone.</p>
+    <p class="text-[11px] text-gray-400 mt-2">Login: apna Email ya Mobile Number + Password daalein. Naya account: Sign Up se banayein, ya Google se seedha login karein. Practice (MCQ / Mock Test) free hai, lekin login ke baad hi khulega.</p>
     <div class="flex gap-2 mt-4">
       <button onclick="setAuthView('login')" data-aview="login" class="auth-tab auth-view-tab active flex-1 rounded-full py-2 text-xs font-semibold border border-[rgba(212,175,55,.4)] bg-white">Login</button>
       <button onclick="setAuthView('signup')" data-aview="signup" class="auth-tab auth-view-tab flex-1 rounded-full py-2 text-xs font-semibold border border-[rgba(212,175,55,.4)] bg-white">Sign Up</button>
@@ -561,38 +565,43 @@
     <div id="recaptcha-container" class="mt-2"></div>
     <!-- LOGIN -->
     <div id="av-login" class="mt-4 space-y-3">
-      <div><label class="lbl">Email (Gmail) or 10-digit Mobile (+91)</label><input id="liId" class="inp" placeholder="you@gmail.com  or  98765 43210" autocomplete="username"></div>
+      <div><label class="lbl">Email ya 10-digit Mobile Number</label><input id="liId" class="inp" placeholder="you@gmail.com  or  98765 43210" autocomplete="username"></div>
       <div><label class="lbl">Password</label><div class="relative"><input id="liPw" type="password" class="inp !pr-10" placeholder="Your password" autocomplete="current-password"><button type="button" onclick="togglePw('liPw',this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"><i class="fa-regular fa-eye"></i></button></div></div>
       <button onclick="loginWithPassword()" class="gold-btn w-full rounded-full py-3 text-sm font-semibold">Login</button>
+      <p class="text-center text-xs"><button onclick="setAuthView('forgot')" class="underline text-[#9A7B1A] font-semibold">Forgot Password? Email par OTP se reset karein</button></p>
       <p class="text-center text-xs text-gray-400">or</p>
-      <button onclick="loginWithOtpRequest()" class="outline-btn w-full rounded-full py-2.5 text-sm font-semibold"><i class="fa-solid fa-key mr-2 text-[#C59B27]"></i>Login via OTP instead</button>
       <button onclick="googleLogin()" class="w-full rounded-full py-2.5 text-sm font-semibold bg-white border border-gray-300 hover:border-[#C59B27]"><i class="fa-brands fa-google mr-2 text-[#DB4437]"></i>Continue with Google (Gmail)</button>
     </div>
     <!-- SIGNUP -->
     <div id="av-signup" class="hidden mt-4 space-y-3">
-      <div id="suStep1">
+      <div id="suForm">
         <div><label class="lbl">Full Name *</label><input id="suName" class="inp" placeholder="e.g. Anjali Sharma"></div>
-        <div class="mt-3"><label class="lbl">Email (Gmail) or 10-digit Mobile (+91) *</label><input id="suId" class="inp" placeholder="you@gmail.com  or  98765 43210"></div>
-        <button onclick="signupSendOtp()" class="gold-btn w-full rounded-full py-3 text-sm font-semibold mt-3">Send OTP</button>
-      </div>
-      <div id="suStep2" class="hidden">
-        <p class="text-xs text-gray-500">6-digit OTP sent to <strong id="suOtpTarget"></strong>. <span id="authModeNote">In Demo Mode the OTP appears in a gold toast on this page.</span></p>
-        <div class="flex gap-2 justify-center mt-3" id="suOtpBoxes"></div>
-        <p class="text-center text-xs mt-2"><button id="suResend" onclick="resendOtp()" class="underline text-[#9A7B1A] font-semibold" disabled>Resend OTP in 30s</button></p>
-        <button onclick="verifySignupOtp()" class="gold-btn w-full rounded-full py-3 text-sm font-semibold">Verify OTP</button>
-      </div>
-      <div id="suStep3" class="hidden">
-        <p class="text-xs text-gray-500">OTP verified. Now create a password for your account.</p>
+        <div class="mt-3"><label class="lbl">Email (Gmail) *</label><input id="suEmail" type="email" class="inp" placeholder="you@gmail.com" autocomplete="email"></div>
+        <div class="mt-3"><label class="lbl">Mobile Number (10-digit) *</label><input id="suMobile" class="inp" inputmode="numeric" placeholder="98765 43210" autocomplete="tel"></div>
         <div class="mt-3"><label class="lbl">Create Password *</label><div class="relative"><input id="suPw" type="password" class="inp !pr-10" placeholder="Min 6 characters"><button type="button" onclick="togglePw('suPw',this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"><i class="fa-regular fa-eye"></i></button></div></div>
         <div class="mt-3"><label class="lbl">Confirm Password *</label><div class="relative"><input id="suPw2" type="password" class="inp !pr-10" placeholder="Repeat password"><button type="button" onclick="togglePw('suPw2',this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"><i class="fa-regular fa-eye"></i></button></div></div>
-        <button onclick="finishSignup()" class="gold-btn w-full rounded-full py-3 text-sm font-semibold mt-3">Create My Account</button>
+        <button onclick="signupWithForm()" class="gold-btn w-full rounded-full py-3 text-sm font-semibold mt-3">Create My Account</button>
+        <p class="text-center text-xs text-gray-400 mt-2">or</p>
+        <button onclick="googleLogin()" class="w-full rounded-full py-2.5 text-sm font-semibold bg-white border border-gray-300 hover:border-[#C59B27]"><i class="fa-brands fa-google mr-2 text-[#DB4437]"></i>Sign up with Google (Gmail)</button>
+      </div>
+      <div id="suVerify" class="hidden">
+        <p class="text-xs text-gray-500">Account ban gaya, <strong id="suVerifyName"></strong> ji! Mobile number verify karna optional hai — verify karne ke baad aap mobile number + password se bhi login kar sakenge. OTP sirf isi ek baar ke liye chahiye; uske baad dobara OTP nahi padega.</p>
+        <p class="text-xs text-gray-500 mt-2">OTP bhejein: <strong id="suVerifyTarget"></strong></p>
+        <button onclick="sendMobileVerifyOtp()" class="gold-btn w-full rounded-full py-3 text-sm font-semibold mt-3">Send OTP on Mobile</button>
+        <div id="suVerifyOtpBox" class="hidden mt-3">
+          <div class="flex gap-2 justify-center mt-3" id="mvOtpBoxes"></div>
+          <p class="text-center text-xs mt-2"><button id="suResend" onclick="resendOtp()" class="underline text-[#9A7B1A] font-semibold" disabled>Resend OTP in 30s</button></p>
+          <button onclick="verifyMobileOtp()" class="gold-btn w-full rounded-full py-3 text-sm font-semibold mt-2">Verify Number</button>
+        </div>
+        <button onclick="skipMobileVerify()" class="w-full text-xs underline text-gray-500 mt-3">Skip for now — seedha andar jayein</button>
       </div>
     </div>
     <!-- FORGOT -->
     <div id="av-forgot" class="hidden mt-4 space-y-3">
       <div id="fgStep1">
-        <div><label class="lbl">Registered Email or Mobile</label><input id="fgId" class="inp" placeholder="you@gmail.com  or  98765 43210"></div>
-        <button onclick="forgotSendOtp()" class="gold-btn w-full rounded-full py-3 text-sm font-semibold mt-3">Send Reset OTP</button>
+        <p class="text-xs text-gray-500">Apna registered email daalein — 6-digit OTP usi email par jayega. Password reset sirf email se hoga.</p>
+        <div class="mt-3"><label class="lbl">Registered Email</label><input id="fgId" type="email" class="inp" placeholder="you@gmail.com"></div>
+        <button onclick="forgotSendOtp()" class="gold-btn w-full rounded-full py-3 text-sm font-semibold mt-3">Send OTP on Email</button>
       </div>
       <div id="fgStep2" class="hidden">
         <p class="text-xs text-gray-500">Enter the 6-digit OTP sent to <strong id="fgOtpTarget"></strong>.</p>
@@ -601,13 +610,6 @@
         <div><label class="lbl">Confirm New Password</label><input id="fgPw2" type="password" class="inp" placeholder="Repeat new password"></div>
         <button onclick="finishForgot()" class="gold-btn w-full rounded-full py-3 text-sm font-semibold mt-3">Reset Password</button>
       </div>
-    </div>
-    <!-- shared OTP-login step -->
-    <div id="av-otplogin" class="hidden mt-4 space-y-3">
-      <p class="text-xs text-gray-500">Enter the 6-digit OTP sent to <strong id="olOtpTarget"></strong>.</p>
-      <div class="flex gap-2 justify-center mt-3" id="olOtpBoxes"></div>
-      <button onclick="verifyLoginOtp()" class="gold-btn w-full rounded-full py-3 text-sm font-semibold">Verify &amp; Login</button>
-      <button onclick="setAuthView('login')" class="w-full text-xs underline text-gray-500">Back to password login</button>
     </div>
   </div>
 </div>
@@ -794,14 +796,14 @@ const LS_USERS='msp_users_v2', LS_SESSION='msp_session_v2', LS_ORDERS='msp_order
 const DEFAULT_PW='admin123';
 const FALLBACK_COVER='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E293B"/><stop offset="1" stop-color="#C59B27"/></linearGradient></defs><rect width="600" height="800" fill="url(#g)"/><text x="300" y="360" font-family="Georgia" font-size="52" fill="#D4AF37" text-anchor="middle">MR SINGH</text><text x="300" y="420" font-family="Georgia" font-size="26" fill="#fff" text-anchor="middle">PUBLICATIONS</text><text x="300" y="470" font-family="Georgia" font-size="18" fill="#F5EFE6" text-anchor="middle">Good Books | Greater Minds</text></svg>');
 const SEED_BOOKS=[]; // Store starts EMPTY — the owner adds books himself via Admin after editing them (Nov 2026).
-let books=[], settings={payLink:'',upi:'',merchant:'Mr Singh Publications',wa:'',announce:''};
+let books=[], settings={payLink:'',upi:'',merchant:'Mr Singh Publications',wa:'',announce:'',emailOtpTemplate:'template_nm9klan'};
 let state={ q:'', category:'All', statusFilter:'all' };
 let deferredPrompt=null;
 
 function loadAll(){
   try{ books=JSON.parse(localStorage.getItem(LS_BOOKS)||'null')||null; }catch(e){ books=null; }
   if(!Array.isArray(books)||!books.length){ books=JSON.parse(JSON.stringify(SEED_BOOKS)); saveBooks(); }
-  try{ settings=Object.assign({payLink:'',upi:'',merchant:'Mr Singh Publications',wa:'',announce:'',gateway:'cashfree',firebase:'',rzKeyId:'',cfAppId:'',cfFunctionOn:false}, JSON.parse(localStorage.getItem(LS_SETTINGS)||'{}')); }catch(e){}
+  try{ settings=Object.assign({payLink:'',upi:'',merchant:'Mr Singh Publications',wa:'',announce:'',emailOtpTemplate:'template_nm9klan',gateway:'cashfree',firebase:'',rzKeyId:'',cfAppId:'',cfFunctionOn:false}, JSON.parse(localStorage.getItem(LS_SETTINGS)||'{}')); }catch(e){}
   if(!localStorage.getItem(LS_SETTINGS)){ try{ const old=JSON.parse(localStorage.getItem('msp_settings_v1')||'{}'); settings=Object.assign(settings, old); saveSettingsLS(); }catch(e){} }
   applyScheduled(); // scheduled books whose time has come go live
 }
@@ -1169,8 +1171,19 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ ['detailsModal',
 </script>
 <script>
 /* ================= v2: CUSTOMER AUTH (Demo OTP + Live Firebase) ================= */
-let users=[], sessionUser=null, orders=[], pendingOtp=null, pendingBuy=null, firebaseLive=false, firebaseAuth=null;
-function loadAuthData(){ try{ users=JSON.parse(localStorage.getItem(LS_USERS)||'[]'); }catch(e){ users=[]; } try{ orders=JSON.parse(localStorage.getItem(LS_ORDERS)||'[]'); }catch(e){ orders=[]; } try{ const s=JSON.parse(localStorage.getItem(LS_SESSION)||'null'); sessionUser=s?users.find(u=>u.id===s.id)||null:null; }catch(e){ sessionUser=null; } }
+let users=[], sessionUser=null, orders=[], pendingOtp=null, pendingBuy=null, pendingPractice=null, pendingVerifyUser=null, pendingEmailOtp=null, firebaseLive=false, firebaseAuth=null;
+/* v19.7: user record — email + mobile alag fields, mobileVerified flag.
+   Purane accounts me sirf identifier hota tha (email ya +91 phone). normalizeUser()
+   load par purane records ko naye format me badal deta hai: phone-type accounts
+   ka number pehle se verified mana jata hai (signup OTP se bana tha). */
+function normalizeUser(u){
+  if(!u) return false; let ch=false;
+  if(u.email===undefined){ u.email=(u.type==='email'?u.identifier:'')||''; ch=true; }
+  if(u.mobile===undefined){ u.mobile=(u.type==='phone'?u.identifier:'')||''; ch=true; }
+  if(u.mobileVerified===undefined){ u.mobileVerified=(u.type==='phone'); ch=true; }
+  return ch;
+}
+function loadAuthData(){ try{ users=JSON.parse(localStorage.getItem(LS_USERS)||'[]'); }catch(e){ users=[]; } try{ orders=JSON.parse(localStorage.getItem(LS_ORDERS)||'[]'); }catch(e){ orders=[]; } try{ const s=JSON.parse(localStorage.getItem(LS_SESSION)||'null'); sessionUser=s?users.find(u=>u.id===s.id)||null:null; }catch(e){ sessionUser=null; } let _mg=false; users.forEach(u=>{ if(normalizeUser(u)) _mg=true; }); if(_mg) saveUsers(); }
 function saveUsers(){ localStorage.setItem(LS_USERS, JSON.stringify(users)); }
 function saveOrders(){ localStorage.setItem(LS_ORDERS, JSON.stringify(orders)); }
 /* ================= v19.3: CUSTOMERS FIRESTORE SYNC =================
@@ -1222,8 +1235,8 @@ async function loadCustomersFromFirestore(){
     snap.forEach(function(doc){
       const c=doc.data()||{}; const key=String(c.identifier||'').trim().toLowerCase(); if(!key) return;
       const ex=users.find(function(x){ return String(x.identifier||'').trim().toLowerCase()===key; });
-      if(!ex){ users.push({ id:c.id||('u-'+key), name:c.name||'', identifier:key, email:c.email||'', mobile:c.mobile||'', type:c.type||'', provider:c.provider||'', gender:c.gender||'', exam:c.exam||'', address:c.address||'', dp:c.dp||'', created:c.created||new Date().toISOString(), pwHash:'' }); changed=true; }
-      else { let f2=false; ['name','email','mobile','gender','exam','address','dp','provider'].forEach(function(k){ if(c[k] && !ex[k]){ ex[k]=c[k]; f2=true; } }); if(f2) changed=true; }
+      if(!ex){ users.push({ id:c.id||('u-'+key), name:c.name||'', identifier:key, email:c.email||'', mobile:c.mobile||'', mobileVerified:(c.type==='phone'), type:c.type||'', provider:c.provider||'', gender:c.gender||'', exam:c.exam||'', address:c.address||'', dp:c.dp||'', created:c.created||new Date().toISOString(), pwHash:'' }); changed=true; }
+      else { let f2=false; ['name','email','mobile','gender','exam','address','dp','provider'].forEach(function(k){ if(c[k] && !ex[k]){ ex[k]=c[k]; f2=true; } }); if(normalizeUser(ex)) f2=true; if(f2) changed=true; }
     });
     try{
       const osnap=await db.collection('orders').get();
@@ -1237,7 +1250,7 @@ async function loadCustomersFromFirestore(){
 }
 function saveSession(){ if(sessionUser) localStorage.setItem(LS_SESSION, JSON.stringify({id:sessionUser.id})); else localStorage.removeItem(LS_SESSION); }
 function hashPw(pw){ let h=5381; const s='msp-salt|'+pw; for(let i=0;i<s.length;i++) h=((h<<5)+h+s.charCodeAt(i))>>>0; return 'h'+h.toString(36); }
-function normId(raw){ const v=String(raw||'').trim(); if(!v) return null; if(v.includes('@')) return {type:'email', id:v.toLowerCase(), label:v.toLowerCase()}; const d=v.replace(/\D/g,'').replace(/^91/,''); if(d.length===10) return {type:'phone', id:'+91'+d, label:'+91 '+d}; return null; }
+function normId(raw){ const v=String(raw||'').trim(); if(!v) return null; if(v.includes('@')) return {type:'email', id:v.toLowerCase(), label:v.toLowerCase()}; let d=v.replace(/\D/g,''); if(d.length===12 && d.startsWith('91')) d=d.slice(2); else if(d.length===11 && d.startsWith('0')) d=d.slice(1); if(d.length===10) return {type:'phone', id:'+91'+d, label:'+91 '+d}; return null; }
 function initials(name){ return String(name||'U').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase(); }
 function firebaseConfig(){ try{ const c=JSON.parse(settings.firebase||'{}'); return (c.apiKey&&c.authDomain&&c.projectId&&c.appId)?c:null; }catch(e){ return null; } }
 function initFirebase(){
@@ -1250,9 +1263,9 @@ function initFirebase(){
 }
 function testFirebase(){ initFirebase(); if(firebaseLive) toast('Firebase connected. Google & Phone OTP are now live.'); else toast('Firebase keys missing or invalid. Still in Demo Mode. Paste the full config JSON in the box above.', false); }
 function setAuthView(view){
-  ['login','signup','forgot','otplogin'].forEach(v=>{ const el=document.getElementById('av-'+v); if(el) el.classList.toggle('hidden', v!==view); });
+  ['login','signup','forgot'].forEach(v=>{ const el=document.getElementById('av-'+v); if(el) el.classList.toggle('hidden', v!==view); });
   document.querySelectorAll('.auth-view-tab').forEach(b=>b.classList.toggle('active', b.dataset.aview===view));
-  if(view==='signup'){ document.getElementById('suStep1').classList.remove('hidden'); document.getElementById('suStep2').classList.add('hidden'); document.getElementById('suStep3').classList.add('hidden'); }
+  if(view==='signup'){ document.getElementById('suForm').classList.remove('hidden'); document.getElementById('suVerify').classList.add('hidden'); }
   if(view==='forgot'){ document.getElementById('fgStep1').classList.remove('hidden'); document.getElementById('fgStep2').classList.add('hidden'); }
 }
 function openAuth(){ if(sessionUser){ openProfile(); return; } setAuthView('login'); openModal('authModal'); }
@@ -1286,11 +1299,11 @@ async function verifyOtpWithFirebase(input){
   if(pendingOtp&&pendingOtp.fb){ try{ const res=await pendingOtp.fb.confirm(input); return res.user||null; }catch(e){ toast('Wrong OTP. Please try again.', false); return null; } }
   return 'demo-ok';
 }
-function findUserById(norm){ return users.find(u=>u.identifier===norm.id); }
 function loginUser(user, provider){
   sessionUser=user; saveSession(); updateAuthBtn(); closeModal('authModal');
   toast('Welcome, '+user.name+' ji!');
   if(pendingBuy){ const id=pendingBuy; pendingBuy=null; setTimeout(()=>buyBook(id), 250); }
+  if(pendingPractice){ pendingPractice=null; setTimeout(()=>openPractice(), 250); }
 }
 function updateAuthBtn(){
   const btn=document.getElementById('authBtnText'); const btnWrap=document.getElementById('authBtn'); if(!btn||!btnWrap) return;
@@ -1298,55 +1311,90 @@ function updateAuthBtn(){
   else { btnWrap.innerHTML='<i class="fa-regular fa-circle-user mr-1 text-[#C59B27]"></i><span id="authBtnText">Login / Sign Up</span>'; }
 }
 function logoutCustomer(){ sessionUser=null; saveSession(); updateAuthBtn(); closeModal('profileModal'); toast('Logged out. See you soon!'); }
-/* ---- Sign Up ---- */
-async function signupSendOtp(){
-  const name=document.getElementById('suName').value.trim(); const idRaw=document.getElementById('suId').value.trim();
-  if(name.length<2){ toast('Please enter your full name.', false); return; }
-  const norm=normId(idRaw); if(!norm){ toast('Enter a valid Gmail address or 10-digit mobile number.', false); return; }
-  if(findUserById(norm)){ toast('This '+norm.type+' is already registered. Please Login instead.', false); setAuthView('login'); return; }
-  if(await sendOtp(idRaw,'signup',name)){
-    document.getElementById('suOtpTarget').textContent=norm.label;
-    document.getElementById('suStep1').classList.add('hidden'); document.getElementById('suStep2').classList.remove('hidden');
-    clearOtp('suOtpBoxes'); startResendTimer();
-  }
+/* ---- Sign Up (v19.7): form — naam, email, mobile, password. OTP signup par nahi;
+   account turant banta hai. Mobile verify optional hai (ek baar ka OTP). ---- */
+function findUserByLogin(norm){
+  if(!norm) return null;
+  if(norm.type==='email') return users.find(u=>(u.email||'').toLowerCase()===norm.id || u.identifier===norm.id);
+  return users.find(u=>(u.mobile||'')===norm.id || u.identifier===norm.id);
 }
-async function verifySignupOtp(){
-  const code=getOtp('suOtpBoxes'); if(code.length!==6){ toast('Enter the full 6-digit OTP.', false); return; }
-  if(pendingOtp&&pendingOtp.fb){ const fbUser=await verifyOtpWithFirebase(code); if(!fbUser) return; }
-  else if(!otpMatches(code)){ toast('Wrong OTP. Please try again.', false); return; }
-  document.getElementById('suStep2').classList.add('hidden'); document.getElementById('suStep3').classList.remove('hidden'); toast('OTP verified.');
-}
-function finishSignup(){
+function signupWithForm(){
+  const name=document.getElementById('suName').value.trim();
+  const emailRaw=document.getElementById('suEmail').value.trim();
+  const mobRaw=document.getElementById('suMobile').value.trim();
   const pw=document.getElementById('suPw').value, pw2=document.getElementById('suPw2').value;
+  if(name.length<2){ toast('Please enter your full name.', false); return; }
+  const em=normId(emailRaw); if(!em||em.type!=='email'){ toast('Enter a valid email address.', false); return; }
+  const mo=normId(mobRaw); if(!mo||mo.type!=='phone'){ toast('Enter a valid 10-digit mobile number.', false); return; }
   if(pw.length<6){ toast('Password must be at least 6 characters.', false); return; }
   if(pw!==pw2){ toast('Passwords do not match.', false); return; }
-  const norm=normId(pendingOtp?pendingOtp.identifier:''); if(!norm){ toast('Session expired. Please start Sign Up again.', false); return; }
-  const user={ id:'u-'+Date.now(), name:pendingOtp.name||'Reader', identifier:norm.id, type:norm.type, pwHash:hashPw(pw), provider:firebaseLive?'firebase':'demo-otp', created:new Date().toISOString() };
-  users.push(user); saveUsers(); syncCustomerToFirestore(user); pendingOtp=null; loginUser(user,'signup'); toast('Account created. Welcome, '+user.name+' ji!');
+  if(users.find(u=>(u.email||'').toLowerCase()===em.id || u.identifier===em.id)){ toast('This email is already registered. Please Login instead.', false); setAuthView('login'); return; }
+  if(users.find(u=>(u.mobile||'')===mo.id || u.identifier===mo.id)){ toast('This mobile number is already registered. Please Login instead.', false); setAuthView('login'); return; }
+  const user={ id:'u-'+Date.now(), name:name, email:em.id, mobile:mo.id, identifier:em.id, type:'email', pwHash:hashPw(pw), provider:'form', mobileVerified:false, created:new Date().toISOString() };
+  users.push(user); saveUsers(); syncCustomerToFirestore(user);
+  pendingVerifyUser=user;
+  document.getElementById('suVerifyName').textContent=name;
+  document.getElementById('suVerifyTarget').textContent=mo.label;
+  document.getElementById('suVerifyOtpBox').classList.add('hidden');
+  document.getElementById('suForm').classList.add('hidden'); document.getElementById('suVerify').classList.remove('hidden');
+  buildOtpBoxes('mvOtpBoxes');
+  toast('Account created. Mobile verify karna chahein to OTP bhejkar verify karein, ya Skip karein.');
 }
-/* ---- Login ---- */
-function loginWithPassword(){
-  const norm=normId(document.getElementById('liId').value); const pw=document.getElementById('liPw').value;
-  if(!norm){ toast('Enter your registered Gmail or mobile number.', false); return; }
-  const u=findUserById(norm);
-  if(!u){ toast('No account found for this '+norm.type+'. Please Sign Up first.', false); setAuthView('signup'); return; }
-  if(u.pwHash&&u.pwHash!==hashPw(pw)){ toast('Wrong password. Try again or use Forgot Password / OTP login.', false); return; }
-  loginUser(u,'password');
-}
-async function loginWithOtpRequest(){
-  const norm=normId(document.getElementById('liId').value);
-  if(!norm){ toast('First enter your registered Gmail or mobile number above.', false); return; }
-  const u=findUserById(norm); if(!u){ toast('No account found. Please Sign Up first.', false); setAuthView('signup'); return; }
-  if(await sendOtp(norm.id,'login',u.name)){
-    document.getElementById('olOtpTarget').textContent=norm.label; setAuthView('otplogin'); clearOtp('olOtpBoxes');
+/* ---- Mobile verify (v19.7): ek baar ka phone OTP, sirf number verify ke liye.
+   Login kabhi OTP se nahi hota. Firebase live ho to real SMS, nahi to Demo OTP. ---- */
+async function sendMobileVerifyOtp(){
+  const u=pendingVerifyUser||sessionUser; if(!u||!u.mobile){ toast('Mobile number nahi mila.', false); return; }
+  if(await sendOtp(u.mobile,'verify-mobile',u.name)){
+    document.getElementById('suVerifyOtpBox').classList.remove('hidden');
+    clearOtp('mvOtpBoxes'); startResendTimer();
   }
 }
-async function verifyLoginOtp(){
-  const code=getOtp('olOtpBoxes'); if(code.length!==6){ toast('Enter the full 6-digit OTP.', false); return; }
+async function verifyMobileOtp(){
+  const code=getOtp('mvOtpBoxes'); if(code.length!==6){ toast('Enter the full 6-digit OTP.', false); return; }
   if(pendingOtp&&pendingOtp.fb){ const fbUser=await verifyOtpWithFirebase(code); if(!fbUser) return; }
   else if(!otpMatches(code)){ toast('Wrong OTP. Please try again.', false); return; }
-  const u=findUserById(normId(pendingOtp.identifier)); if(!u){ toast('Account not found.', false); return; }
-  pendingOtp=null; loginUser(u,'otp');
+  const u=pendingVerifyUser||sessionUser; if(!u){ toast('Session expired. Please login again.', false); return; }
+  u.mobileVerified=true; saveUsers(); syncCustomerToFirestore(u); pendingOtp=null; pendingVerifyUser=null;
+  toast('Mobile number verified. Ab aap mobile + password se bhi login kar sakte hain.');
+  loginUser(u,'verify');
+}
+function skipMobileVerify(){
+  const u=pendingVerifyUser; pendingVerifyUser=null;
+  if(u){ loginUser(u,'signup'); } else { setAuthView('login'); }
+}
+function verifyMobileFromProfile(){
+  const u=sessionUser; if(!u||!u.mobile){ toast('Pehle Edit Profile me mobile number add karke Save karein.', false); return; }
+  pendingVerifyUser=u;
+  closeModal('profileModal');
+  setAuthView('signup');
+  document.getElementById('suForm').classList.add('hidden'); document.getElementById('suVerify').classList.remove('hidden');
+  document.getElementById('suVerifyName').textContent=u.name;
+  document.getElementById('suVerifyTarget').textContent=u.mobile;
+  document.getElementById('suVerifyOtpBox').classList.add('hidden');
+  buildOtpBoxes('mvOtpBoxes');
+  openModal('authModal');
+}
+/* ---- Login (v19.7): sirf password se — Email + Password ya (verified) Mobile + Password.
+   Mobile OTP se login BAND hai (Firebase SMS limit 10/day). Google se bhi login hota hai. ---- */
+function loginWithPassword(){
+  const norm=normId(document.getElementById('liId').value); const pw=document.getElementById('liPw').value;
+  if(!norm){ toast('Enter your registered email or mobile number.', false); return; }
+  const u=findUserByLogin(norm);
+  if(!u){ toast('No account found for this '+(norm.type==='email'?'email':'mobile number')+'. Please Sign Up first.', false); setAuthView('signup'); return; }
+  if(!u.pwHash){ toast('You signed up with Google. Please use Continue with Google.', false); return; }
+  if(norm.type==='phone' && !u.mobileVerified){
+    pendingVerifyUser=u;
+    toast('Is mobile number ko pehle verify karein. OTP bhejkar verify karein.', false);
+    setAuthView('signup');
+    document.getElementById('suForm').classList.add('hidden'); document.getElementById('suVerify').classList.remove('hidden');
+    document.getElementById('suVerifyName').textContent=u.name;
+    document.getElementById('suVerifyTarget').textContent=norm.label;
+    document.getElementById('suVerifyOtpBox').classList.add('hidden');
+    buildOtpBoxes('mvOtpBoxes');
+    return;
+  }
+  if(u.pwHash!==hashPw(pw)){ toast('Wrong password. Try again or use Forgot Password.', false); return; }
+  loginUser(u,'password');
 }
 async function googleLogin(){
   if(firebaseLive && firebaseAuth){
@@ -1362,24 +1410,41 @@ async function googleLogin(){
   toast('Demo Mode: simulated Google login. Connect Firebase in Admin for real Gmail sign-in.');
   loginUser(u,'google-demo');
 }
-/* ---- Forgot Password ---- */
+/* ---- Forgot Password (v19.7): OTP sirf EMAIL par jata hai (EmailJS).
+   OTP kabhi screen par nahi dikhaya jata. Template ID Admin Tab 3 me set hota hai. ---- */
+async function sendEmailOtp(email, name){
+  const key=(settings.emailjsKey||'').trim(), svc=(settings.emailjsService||'').trim(), tpl=(settings.emailOtpTemplate||'').trim();
+  if(!key||!svc||!tpl||typeof emailjs==='undefined'){ toast('Email OTP abhi setup nahi hai. Admin Tab 3 me EmailJS OTP Template ID add karein.', false); return false; }
+  const code=String(Math.floor(100000+Math.random()*900000));
+  pendingEmailOtp={ email:email.toLowerCase(), code:code, expiresAt:Date.now()+10*60*1000 };
+  try{
+    emailjs.init(key);
+    await emailjs.send(svc, tpl, { to_email:email, to_name:name||'', otp:code, from_name:'Mr Singh Publications' });
+    toast('OTP aapke email par bheja gaya. 10 minute me use karein.');
+    return true;
+  }catch(e){ pendingEmailOtp=null; toast('Email OTP nahi bheja ja saka: '+((e&&e.text)?e.text:(e.message||'error')), false); return false; }
+}
 async function forgotSendOtp(){
-  const norm=normId(document.getElementById('fgId').value); if(!norm){ toast('Enter your registered Gmail or mobile number.', false); return; }
-  const u=findUserById(norm); if(!u){ toast('No account found for this '+norm.type+'.', false); return; }
-  if(await sendOtp(norm.id,'forgot',u.name)){
-    document.getElementById('fgOtpTarget').textContent=norm.label;
+  const raw=document.getElementById('fgId').value.trim();
+  const norm=normId(raw); if(!norm||norm.type!=='email'){ toast('Enter your registered email address.', false); return; }
+  const u=users.find(x=>(x.email||'').toLowerCase()===norm.id || x.identifier===norm.id);
+  if(!u){ toast('No account found for this email.', false); return; }
+  if(!u.email){ toast('Is account me email nahi hai. Mobile + password se login karein.', false); return; }
+  if(await sendEmailOtp(u.email, u.name)){
+    document.getElementById('fgOtpTarget').textContent=u.email;
     document.getElementById('fgStep1').classList.add('hidden'); document.getElementById('fgStep2').classList.remove('hidden'); clearOtp('fgOtpBoxes');
   }
 }
 async function finishForgot(){
   const code=getOtp('fgOtpBoxes'); if(code.length!==6){ toast('Enter the full 6-digit OTP.', false); return; }
-  if(pendingOtp&&pendingOtp.fb){ const fbUser=await verifyOtpWithFirebase(code); if(!fbUser) return; }
-  else if(!otpMatches(code)){ toast('Wrong OTP. Please try again.', false); return; }
+  if(!pendingEmailOtp || Date.now()>pendingEmailOtp.expiresAt){ toast('OTP expired. Please request a new one.', false); return; }
+  if(code!==pendingEmailOtp.code){ toast('Wrong OTP. Please try again.', false); return; }
   const pw=document.getElementById('fgPw').value, pw2=document.getElementById('fgPw2').value;
   if(pw.length<6){ toast('New password must be at least 6 characters.', false); return; }
   if(pw!==pw2){ toast('Passwords do not match.', false); return; }
-  const u=findUserById(normId(pendingOtp.identifier)); if(!u){ toast('Account not found.', false); return; }
-  u.pwHash=hashPw(pw); saveUsers(); pendingOtp=null; toast('Password reset. Please login with your new password.'); setAuthView('login');
+  const u=users.find(x=>(x.email||'').toLowerCase()===pendingEmailOtp.email || x.identifier===pendingEmailOtp.email);
+  if(!u){ toast('Account not found.', false); return; }
+  u.pwHash=hashPw(pw); saveUsers(); pendingEmailOtp=null; toast('Password reset. Please login with your new password.'); setAuthView('login');
 }
 /* ---- Profile & Orders ---- */
 function openProfile(){
@@ -1494,7 +1559,7 @@ function saveBook(ev){
 function categories(){ const base=['All','Competitive Exams','Novel & Literature','History']; books.forEach(b=>{ if(b.category && !base.includes(b.category)) base.push(b.category); }); return base; }
 /* ---- v2 init ---- */
 loadAuthData(); initFirebase(); updateAuthBtn(); renderPills(); renderBooks();
-buildOtpBoxes('suOtpBoxes'); buildOtpBoxes('fgOtpBoxes'); buildOtpBoxes('olOtpBoxes');
+buildOtpBoxes('fgOtpBoxes'); buildOtpBoxes('mvOtpBoxes');
 document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ ['authModal','profileModal'].forEach(closeModal); } });
 </script>
 <script>
@@ -1763,7 +1828,7 @@ function fillSettingsForm(){
   const g=(id,v)=>{ const el=document.getElementById(id); if(el) el.value=v||''; };
   g('sPayLink',settings.payLink); g('sUpi',settings.upi); g('sMerchant',settings.merchant||'Mr Singh Publications'); g('sWa',settings.wa); g('sAnnounce',settings.announce);
   g('sGateway',settings.gateway||'cashfree'); g('sFirebase',settings.firebase||''); g('sRzKeyId',settings.rzKeyId||''); g('sCfAppId',settings.cfAppId||'');
-  g('sEmailJsKey',settings.emailjsKey||''); g('sEmailJsService',settings.emailjsService||''); g('sEmailJsTemplate',settings.emailjsTemplate||'');
+  g('sEmailJsKey',settings.emailjsKey||''); g('sEmailJsService',settings.emailjsService||''); g('sEmailJsTemplate',settings.emailjsTemplate||''); g('sEmailOtpTemplate',settings.emailOtpTemplate||'');
   g('sAdminEmail',settings.adminEmail||'mrsinghpublications@gmail.com'); g('sFirestoreSync',settings.firestoreSync||'on'); g('sStorageProvider',settings.storageProvider||'browser'); g('sR2Url',settings.r2Url||'');
   initFirebase();
 }
@@ -1779,6 +1844,7 @@ function saveSettings(ev){
   const ek=document.getElementById('sEmailJsKey'); if(ek) settings.emailjsKey=ek.value.trim();
   const es=document.getElementById('sEmailJsService'); if(es) settings.emailjsService=es.value.trim();
   const et=document.getElementById('sEmailJsTemplate'); if(et) settings.emailjsTemplate=et.value.trim();
+  const eot=document.getElementById('sEmailOtpTemplate'); if(eot) settings.emailOtpTemplate=eot.value.trim();
   const ae=document.getElementById('sAdminEmail'); if(ae) settings.adminEmail=ae.value.trim()||'mrsinghpublications@gmail.com';
   const fs=document.getElementById('sFirestoreSync'); if(fs) settings.firestoreSync=fs.value;
   const sp=document.getElementById('sStorageProvider'); if(sp) settings.storageProvider=sp.value;
@@ -1931,6 +1997,7 @@ function handleFirebaseUser(fbUser, provider){
   const ident=email||phone;
   let u=users.find(x=>x.identifier===ident);
   if(!u){ u={ id:'u-'+Date.now(), name:fbUser.displayName||(email?email.split('@')[0]:'Reader'), identifier:ident||'firebase-user', type:email?'email':'phone', pwHash:'', provider:provider||'firebase', created:new Date().toISOString() }; users.push(u); saveUsers(); syncCustomerToFirestore(u); }
+  if(normalizeUser(u)) saveUsers();
   loginUser(u, provider||'firebase');
   return u;
 }
@@ -1940,7 +2007,7 @@ function initFirebase(){
   if(cfg && typeof firebase!=='undefined'){
     try{ if(!firebase.apps.length) firebase.initializeApp(cfg); firebaseAuth=firebase.auth(); firebaseLive=true; }catch(e){ firebaseLive=false; }
   }
-  const badge=document.getElementById('authModeBadge'); if(badge) badge.textContent = firebaseLive ? 'Live Firebase Mode: real Google & Phone OTP' : 'Demo Mode: OTP is shown in a gold toast';
+  const badge=document.getElementById('authModeBadge'); if(badge) badge.textContent = firebaseLive ? 'Live Firebase Mode: Google sign-in + Phone OTP (number verify ke liye)' : 'Demo Mode: verification OTP is shown in a gold toast';
   const fs=document.getElementById('firebaseStatus'); if(fs) fs.textContent = firebaseLive ? 'Mode: Live Firebase (config connected; providers/domain still need checking, use Diagnose)' : 'Mode: Demo (no keys saved)';
   if(firebaseLive && firebaseAuth && firebaseAuth.getRedirectResult){
     firebaseAuth.getRedirectResult().then(res=>{ if(res && res.user){ handleFirebaseUser(res.user,'google-redirect'); toast('Google login successful. Welcome!'); } }).catch(()=>{});
@@ -2316,6 +2383,17 @@ function openProfile(){
   +'<div class="grid grid-cols-2 gap-3"><div><label class="lbl">Gender</label><select id="pfGender" class="inp">'+['','Male','Female','Other','Prefer not to say'].map(g=>'<option '+(u.gender===g?'selected':'')+' value="'+g+'">'+(g||'Select')+'</option>').join('')+'</select></div><div><label class="lbl">Exam Preparation</label><select id="pfExam" class="inp">'+EXAM_OPTIONS.map(e=>'<option '+(u.exam===e?'selected':'')+'>'+e+'</option>').join('')+'</select></div></div>'
   +'<div><label class="lbl">Address</label><textarea id="pfAddress" rows="2" class="inp" placeholder="House / Street, City, State, PIN">'+esc(u.address||'')+'</textarea></div>'
   +'<button onclick="saveProfile()" class="gold-btn w-full rounded-full py-2.5 text-sm font-semibold">Save Profile</button></div>'
+  +'<h4 class="font-semibold text-sm mt-5 mb-2">Mobile Verification</h4><div class="glass rounded-2xl p-4 space-y-2">'
+  +(u.mobile
+    ? '<p class="text-sm">Mobile: <strong>'+esc(u.mobile)+'</strong> '+(u.mobileVerified?'<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-green-700 text-white">Verified</span>':'<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-600 text-white">Not Verified</span>')+'</p>'
+      +(u.mobileVerified?'':'<button onclick="verifyMobileFromProfile()" class="gold-btn rounded-full px-4 py-2 text-xs font-semibold">Send OTP to Verify</button><p class="text-[11px] text-gray-500">Verify karne ke baad aap mobile number + password se bhi login kar sakenge. OTP sirf isi ek baar ke liye chahiye.</p>')
+    : '<p class="text-sm text-gray-500">Mobile number abhi add nahi hai. Upar Edit Profile me number add karke Save karein.</p>')
+  +'</div>'
+  +'<h4 class="font-semibold text-sm mt-5 mb-2">Change Password</h4><div class="glass rounded-2xl p-4 space-y-3">'
+  +'<div><label class="lbl">Current Password</label><input id="cpOld" type="password" class="inp" placeholder="Current password"></div>'
+  +'<div><label class="lbl">New Password</label><input id="cpNew" type="password" class="inp" placeholder="Min 6 characters"></div>'
+  +'<div><label class="lbl">Confirm New Password</label><input id="cpNew2" type="password" class="inp" placeholder="Repeat new password"></div>'
+  +'<button onclick="changeCustomerPassword()" class="gold-btn w-full rounded-full py-2.5 text-sm font-semibold">Change Password</button></div>'
   +'<h4 class="font-semibold text-sm mt-5 mb-2">My Orders ('+myOrders.length+'): eBooks</h4>'
   +(myOrders.length? myOrders.map(o=>{ const b=findBook(o.bookId); const req=ebookRequests.find(r=>r.orderId===o.id && r.status==='pending'); const free=isFreeOrder(o); const pend=isOrderPending(o); return '<div class="glass rounded-2xl p-3 mb-2"><div class="flex justify-between gap-2"><p class="font-semibold text-sm leading-snug">'+esc(o.title)+(free?' <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-700 text-white">FREE</span>':'')+'</p><span class="font-bold text-sm shrink-0">'+(free?'FREE':fmtINR(o.price))+'</span></div><p class="text-[11px] text-gray-500 mt-1">Order '+esc(o.id)+' • '+new Date(o.date).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+' • '+esc(o.status)+'</p>'+(free||pend?'':'<p class="text-xs mt-2">eBook Password: <strong class="font-mono tracking-[0.2em]">'+esc(o.ebookPassword||'—')+'</strong></p>')+'<div class="flex gap-2 mt-2 flex-wrap">'+(pend?'<span class="text-[11px] text-amber-700 self-center">UPI payment pending. Admin verify kar raha hai, uske baad eBook milega.</span>':'<button onclick="openReader(\''+o.id+'\')" class="gold-btn rounded-full px-4 py-2 text-xs font-semibold"><i class="fa-solid fa-book-open-reader mr-1"></i>Read in App</button>'+(free?'<span class="text-[11px] text-gray-400 self-center">Free eBook: read only in app, no download / email</span>':'<button onclick="downloadEbook(\''+o.id+'\')" class="outline-btn rounded-full px-4 py-2 text-xs font-semibold"><i class="fa-solid fa-download mr-1"></i>Download</button><button onclick="requestEbookEmail(\''+o.id+'\')" class="outline-btn rounded-full px-4 py-2 text-xs font-semibold"><i class="fa-regular fa-envelope mr-1"></i>'+(req?'Email Request Pending…':'Request on Email')+'</button>')+(b&&b.printLink?'<a href="'+esc(b.printLink)+'" target="_blank" rel="noopener" class="outline-btn rounded-full px-4 py-2 text-xs font-semibold">Printed • '+esc(b.printPlatform||'Amazon')+'</a>':'') )+'</div></div>';
   }).join('') : '<p class="text-sm text-gray-500 glass rounded-2xl p-4">No orders yet. Tap Buy eBook on any Live book to place your first order.</p>')
@@ -2326,8 +2404,18 @@ function myOrdersList(){ return sessionUser?orders.filter(o=>o.userId===sessionU
 function saveProfile(){
   const u=sessionUser; if(!u) return;
   u.name=document.getElementById('pfName').value.trim()||u.name;
-  u.mobile=document.getElementById('pfMobile').value.trim();
-  u.email=document.getElementById('pfEmail').value.trim();
+  const mobRaw=document.getElementById('pfMobile').value.trim();
+  const emRaw=document.getElementById('pfEmail').value.trim();
+  const mo=mobRaw?normId(mobRaw):null, em=emRaw?normId(emRaw):null;
+  if(mobRaw && (!mo||mo.type!=='phone')){ toast('Enter a valid 10-digit mobile number.', false); return; }
+  if(emRaw && (!em||em.type!=='email')){ toast('Enter a valid email address.', false); return; }
+  const newMobile=(mo&&mo.type==='phone')?mo.id:(mobRaw?'':u.mobile||'');
+  if(newMobile && users.find(x=>x.id!==u.id && ((x.mobile||'')===newMobile || x.identifier===newMobile))){ toast('Ye mobile number kisi aur account se juda hai.', false); return; }
+  const newEmail=(em&&em.type==='email')?em.id:u.email;
+  if(newEmail && users.find(x=>x.id!==u.id && ((x.email||'').toLowerCase()===newEmail.toLowerCase() || x.identifier===newEmail.toLowerCase()))){ toast('Ye email kisi aur account se juda hai.', false); return; }
+  if(newMobile && newMobile!==u.mobile) u.mobileVerified=false;
+  if(!newMobile) u.mobileVerified=false;
+  u.mobile=newMobile||''; u.email=newEmail||'';
   u.gender=document.getElementById('pfGender').value;
   u.exam=document.getElementById('pfExam').value;
   u.address=document.getElementById('pfAddress').value.trim();
@@ -2335,6 +2423,18 @@ function saveProfile(){
   saveUsers(); saveSessionUser(); syncCustomerToFirestore(u);
   toast('Profile saved.');
   openProfile();
+}
+/* ---- Change Password (v19.7): login hone par — current + new password. ---- */
+function changeCustomerPassword(){
+  const u=sessionUser; if(!u){ toast('Please login first.', false); return; }
+  if(!u.pwHash){ toast('You signed up with Google — is account ka password nahi hai. Google se login karein.', false); return; }
+  const oldV=document.getElementById('cpOld').value, nw=document.getElementById('cpNew').value, nw2=document.getElementById('cpNew2').value;
+  if(hashPw(oldV)!==u.pwHash){ toast('Current password is wrong.', false); return; }
+  if(!nw||nw.length<6){ toast('New password must be at least 6 characters.', false); return; }
+  if(nw!==nw2){ toast('New passwords do not match.', false); return; }
+  u.pwHash=hashPw(nw); saveUsers();
+  document.getElementById('cpOld').value=''; document.getElementById('cpNew').value=''; document.getElementById('cpNew2').value='';
+  toast('Password changed. Agli baar naye password se login karein.');
 }
 function saveSessionUser(){ try{ localStorage.setItem(LS_SESSION, JSON.stringify({id:sessionUser.id})); }catch(e){} }
 function onDpFile(input){
@@ -2721,7 +2821,7 @@ async function loadCloudSettings(){
     const cloud=snap.data()||{};
     const cloudAt=cloud.updatedAt||'';
     if(cloudAt && settings._cloudUpdatedAt && cloudAt<=settings._cloudUpdatedAt){ cloudSettingsStatus('Cloud Settings: up to date \u2713'); return; }
-    const KEYS=['firebase','payLink','upi','merchant','wa','announce','gateway','rzKeyId','cfAppId','emailjsKey','emailjsService','emailjsTemplate','adminEmail','firestoreSync','storageProvider','r2Url','fcmVapid','adminPwHash'];
+    const KEYS=['firebase','payLink','upi','merchant','wa','announce','gateway','rzKeyId','cfAppId','emailjsKey','emailjsService','emailjsTemplate','emailOtpTemplate','adminEmail','firestoreSync','storageProvider','r2Url','fcmVapid','adminPwHash'];
     let changed=false;
     KEYS.forEach(function(k){ if(cloud[k]!==undefined && cloud[k]!=='' && cloud[k]!==null){ if(settings[k]!==cloud[k]){ settings[k]=cloud[k]; changed=true; } } });
     if(cloud.adminPwHash && /^[0-9a-f]{64}$/.test(cloud.adminPwHash)){ try{ localStorage.setItem(LS_PW, cloud.adminPwHash); }catch(e){} }
@@ -3634,6 +3734,7 @@ function updatePracticeCounts(){
 }
 
 function openPractice(){
+  if(!sessionUser){ pendingPractice=true; toast('Practice free hai, lekin pehle Login / Sign Up karein. Login ke baad Practice khul jayega.'); openAuth(); return; }
   loadPracticeData(false);
   var v=pqEl('practiceView'); if(!v) return; v.classList.remove('hidden'); document.body.style.overflow='hidden'; window.scrollTo(0,0);
   showPracticeTab('daily');
@@ -3862,7 +3963,7 @@ function submitQuiz(auto){
   });
   pqEl('resultReview').innerHTML=rev+'</div>';
   pqEl('scoreSavedMsg').classList.add('hidden');
-  var nm=pqEl('scoreName'); try{ nm.value=localStorage.getItem('msp_practice_name')||''; }catch(e){}
+  var nm=pqEl('scoreName'); try{ nm.value=(typeof sessionUser!=='undefined'&&sessionUser?sessionUser.name:'')||localStorage.getItem('msp_practice_name')||''; }catch(e){}
   pqPushHistory({title:QZ.title, score:score, total:max, correct:correct, pct:pct, date:new Date().toLocaleDateString('en-IN'), mode:QZ.mode, subject:QZ.subject});
   QZ._result={score:score, total:max, pct:pct, correct:correct};
   if(rb && rb.scrollIntoView) rb.scrollIntoView({behavior:'smooth', block:'start'});
