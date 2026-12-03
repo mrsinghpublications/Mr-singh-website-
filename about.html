@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | Mr Singh Publications</title>
+<meta name="description" content="Mr Singh Publications is an independent publisher from Sasaram, Bihar, founded by author Dayashankar Singh. BPSC guides, History, Hindi novels and guides, checked page by page.">
+<link rel="canonical" href="https://mrsinghpublications.isroot.in/about.html">
+<style>
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600 800;font-display:swap;src:url(fonts/playfair-display-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poppins-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poppins-400-devanagari.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CFF,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/poppins-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/poppins-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/poppins-600-devanagari.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CFF,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/poppins-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Poppins',system-ui,sans-serif;background:#FDFBF7;color:#1E1E1E;line-height:1.6}
+a{color:#9A7B1A}
+header{background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,175,55,.3);position:sticky;top:0;z-index:10}
+.nav{max-width:80rem;margin:0 auto;padding:.75rem 1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.nav img{height:2.5rem;width:auto}
+.nav .brand{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.15rem}
+.nav .links{margin-left:auto;display:flex;gap:1.25rem;font-size:.85rem;font-weight:600}
+.nav .links a{color:#1E1E1E;text-decoration:none}
+.nav .links a:hover{color:#9A7B1A}
+.nav .links a.active{color:#9A7B1A}
+main{max-width:48rem;margin:0 auto;padding:2.5rem 1rem 3rem}
+h1{font-family:'Playfair Display',Georgia,serif;font-size:2.25rem;line-height:1.2;margin:.5rem 0 0}
+h2{font-family:'Playfair Display',Georgia,serif;font-size:1.4rem;margin:2rem 0 .5rem}
+.lede{color:#4b5563;font-size:1.05rem;margin-top:.75rem}
+.eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#9A7B1A}
+.card{background:rgba(255,255,255,.7);border:1px solid rgba(212,175,55,.3);border-radius:1.25rem;padding:1.25rem 1.5rem;margin-top:1rem}
+.card p{margin:.5rem 0}
+.booklist{list-style:none;padding:0;margin:.5rem 0}
+.booklist li{padding:.6rem 0;border-bottom:1px solid rgba(212,175,55,.18)}
+.booklist li:last-child{border-bottom:0}
+.booklist b{font-weight:600}
+.booklist .meta{color:#6b7280;font-size:.85rem}
+.btn{display:inline-block;background:linear-gradient(135deg,#D4AF37,#C59B27);color:#fff;font-weight:600;font-size:.9rem;padding:.7rem 1.4rem;border-radius:9999px;text-decoration:none;margin-top:1rem}
+.btn:hover{filter:brightness(.95)}
+footer{border-top:1px solid rgba(212,175,55,.3);background:rgba(255,255,255,.6);margin-top:2rem}
+.foot{max-width:80rem;margin:0 auto;padding:2rem 1rem;display:flex;gap:1.5rem;flex-wrap:wrap;align-items:flex-start;font-size:.8rem;color:#6b7280}
+.foot .spacer{flex:1}
+.foot a{color:#6b7280}
+.foot a:hover{color:#9A7B1A}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <img src="logo.png" alt="Mr Singh Publications" onerror="this.style.display='none'">
+    <span class="brand">Mr Singh Publications</span>
+    <nav class="links">
+      <a href="index.html">Store</a>
+      <a href="about.html" class="active">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="eyebrow">About the publisher</p>
+  <h1>Books written with care, published from Sasaram.</h1>
+  <p class="lede">Mr Singh Publications is an independent publishing house from Sasaram, Bihar, founded by author Dayashankar Singh. We publish exam guides, history books, Hindi novels and practical guides, and every book is checked page by page before it reaches a reader.</p>
+
+  <h2>Who we are</h2>
+  <div class="card">
+    <p>Dayashankar Singh writes and publishes under the Mr Singh Publications imprint. The work started with one goal: a BPSC guide that a beginner in a small town could actually finish, with nothing important left out and nothing invented. That guide grew into a small catalogue, and the standard has stayed the same since the first book.</p>
+    <p>We are a one-author, one-publisher house. The author writes the book, checks it, and publishes it. There is no outside editorial team and no borrowed content.</p>
+  </div>
+
+  <h2>What we publish</h2>
+  <div class="card">
+    <ul class="booklist">
+      <li><b>BPSC Complete Guide: Prelims and Mains</b><br><span class="meta">578 pages (Hindi) and 590 pages (English edition), 24 chapters. ISBN 978-93-346-0167-1.</span></li>
+      <li><b>BPSC History Guide</b><br><span class="meta">35 chapters in four volumes, 686 pages in total. ISBN 978-93-346-0497-9.</span></li>
+      <li><b>खामोश इज़हार</b><br><span class="meta">A Hindi novel of one-sided love, 30 chapters, 503 pages.</span></li>
+      <li><b>अहसासों का कैदी</b><br><span class="meta">A Hindi romance-tragedy, 24 chapters.</span></li>
+      <li><b>मन को समझें, जीवन को सँवारें</b><br><span class="meta">A Hindi psychology guide, 24 chapters, 111 pages.</span></li>
+    </ul>
+    <p>New books are added to the store as they are finished. Printed editions are sold through Amazon and Flipkart links on each book's page, and eBooks are sold here on this website.</p>
+  </div>
+
+  <h2>How we work</h2>
+  <div class="card">
+    <p><b>Checked page by page.</b> Before a book goes live, its index is verified against the actual pages, chapter by chapter. If a page number is wrong, the book does not ship.</p>
+    <p><b>Real ISBNs only.</b> Every live book carries an ISBN allotted by the Raja Rammohun Roy National Agency, with a scannable barcode. We never invent an ISBN or a price.</p>
+    <p><b>Fair pricing.</b> eBooks are priced in rupees, and the price on the page is the price you pay. Discounts come from coupons or bulk buying, and both are shown before you pay.</p>
+  </div>
+
+  <a class="btn" href="index.html">Browse the books</a>
+</main>
+<footer>
+  <div class="foot">
+    <div>
+      <b style="color:#1E1E1E">Mr Singh Publications</b><br>
+      Good Books, Greater Minds<br>
+      Sasaram, Bihar – 821310, India
+    </div>
+    <div class="spacer"></div>
+    <div>
+      <a href="index.html">Store</a> &nbsp;·&nbsp;
+      <a href="about.html">About</a> &nbsp;·&nbsp;
+      <a href="contact.html">Contact</a><br>
+      <a href="https://github.com/mrsinghpublications/Mr-singh-website-" target="_blank" rel="noopener">View this site's source on GitHub</a><br>
+      © <span id="year"></span> Mr Singh Publications. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
