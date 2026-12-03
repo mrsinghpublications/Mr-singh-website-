@@ -1,6 +1,6 @@
 /* Mr Singh Publications — Service Worker (PWA offline shell + push) */
-const CACHE = 'msp-v19-5-9';
-const CORE = ['index.html', 'logo.png', 'icon.jpg', 'manifest.json'];
+const CACHE = 'msp-v19-6-0';
+const CORE = ['index.html', 'about.html', 'contact.html', 'logo.png', 'icon.jpg', 'manifest.json', 'fonts/playfair-display-latin.woff2', 'fonts/poppins-400-latin.woff2', 'fonts/poppins-400-devanagari.woff2', 'fonts/poppins-500-latin.woff2', 'fonts/poppins-500-devanagari.woff2', 'fonts/poppins-600-latin.woff2', 'fonts/poppins-600-devanagari.woff2', 'fonts/poppins-700-latin.woff2', 'fonts/poppins-700-devanagari.woff2'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).catch(() => {}));
   self.skipWaiting();
