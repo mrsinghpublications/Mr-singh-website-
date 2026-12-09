@@ -97,7 +97,7 @@
     <div class="flex-1 min-w-[180px] order-3 sm:order-2 w-full sm:w-auto">
       <div class="relative">
         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#C59B27] text-sm"></i>
-        <input id="searchInput" oninput="onSearch()" type="search" placeholder="Search by title, author or ISBN…" class="inp !pl-10 !rounded-full" autocomplete="off">
+        <input id="searchInput" oninput="onSearch()" type="search" placeholder="Search by title, author, ISBN, App Code or tag…" class="inp !pl-10 !rounded-full" autocomplete="off">
         <button onclick="clearSearch()" id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#1E1E1E]"><i class="fa-solid fa-xmark"></i></button>
       </div>
     </div>
@@ -172,7 +172,7 @@
   <div id="emptyState" class="hidden glass rounded-3xl p-10 text-center mt-5">
     <i class="fa-solid fa-book-open-reader text-4xl text-[#D4AF37]"></i>
     <h3 class="font-serif font-bold text-xl mt-4">No books found</h3>
-    <p class="text-sm text-gray-500 mt-1">Try a different title, author or ISBN, or clear the search.</p>
+    <p class="text-sm text-gray-500 mt-1">Try a different title, author, ISBN or tag, or clear the search.</p>
     <button onclick="clearSearch();setCategory('All');setStatusFilter('all')" class="gold-btn rounded-full px-5 py-2 text-sm font-semibold mt-4">Show All Books</button>
   </div>
 
@@ -381,6 +381,12 @@
             <p class="text-[11px] mt-1 text-gray-500">KDP / Amazon par publish karne wali book ke liye <b>asli ISBN</b> (upar wala box) daalein. Jo book <b>kewal is app/website</b> par rahegi, uske liye Generate dabayein — code aur barcode apne aap ban jayega aur title ke paas dikhega. Ye code asli ISBN nahi hai aur KDP/Amazon par kaam nahi karega.</p>
           </div>
           <div>
+            <label class="lbl">Tags — comma se alag karein (optional)</label>
+            <input id="fTags" class="inp" placeholder="e.g. BPSC, History, Prelims" oninput="refreshAutoTagsPreview()">
+            <p class="text-[11px] mt-1 text-gray-500">Tag khali chhodein to bhi chalega — title, category aur description se tags apne aap ban jayenge, taaki search me book mil jaye.</p>
+            <p id="autoTagsPreview" class="text-[11px] mt-1 text-[#9A7B1A] font-medium">Auto tags: — (title/category likhte hi ban jayenge)</p>
+          </div>
+          <div>
             <label class="lbl">Book Cover: upload a file OR paste an image URL</label>
             <div class="flex gap-2 flex-wrap">
               <label class="outline-btn rounded-full px-4 py-2 text-xs font-semibold cursor-pointer"><i class="fa-solid fa-image mr-1 text-[#C59B27]"></i>Upload Cover<input type="file" id="fCoverFile" accept="image/*" class="hidden" onchange="onCoverFile(event)"></label>
@@ -416,7 +422,7 @@
           </div>
           <div>
             <label class="lbl">Book Description / Synopsis</label>
-            <textarea id="fDesc" rows="5" class="inp resize-y" placeholder="What is this book about? Who is it for?"></textarea>
+            <textarea id="fDesc" rows="5" class="inp resize-y" placeholder="What is this book about? Who is it for?" oninput="updatePreview()"></textarea>
           </div>
           <div class="flex gap-3 pt-1">
             <button type="submit" class="gold-btn flex-1 rounded-full py-3 text-sm font-semibold"><i class="fa-solid fa-floppy-disk mr-2"></i><span id="saveBtnText">Save Book</span></button>
@@ -859,6 +865,52 @@ function genAppCodeBtn(){
   toast('App Code ban gaya: '+acEl.value+' (sirf is store ke liye — asli ISBN nahi hai)');
 }
 function clearAppCode(){ const acEl=document.getElementById('fAppCode'); if(acEl){ acEl.value=''; updatePreview(); } }
+/* ---- Tags (v19.7.3): manual tags (form) + automatic tags (title/category/content).
+   Auto tags Hindi ↔ Hinglish ↔ English synonym groups se bante hain, taaki
+   "Itihaas" search karne par इतिहास / History wali book bhi mile. Search hamesha
+   manual + auto dono ko dekhta hai, isliye purani books ko dobara save karne ki
+   zaroorat nahi — auto tags har baar content se fresh bante hain. */
+const TAG_GROUPS=[
+ ['bpsc','bihar pcs','pcs'],
+ ['इतिहास','itihaas','itihas','history'],
+ ['भूगोल','bhugol','geography'],
+ ['अर्थव्यवस्था','arthvyavastha','economy','economics'],
+ ['राजव्यवस्था','rajvyavastha','polity','constitution'],
+ ['विज्ञान','vigyan','science'],
+ ['बिहार','bihar'],
+ ['करेंट अफेयर्स','current affairs','currentaffairs','samayiki'],
+ ['उपन्यास','novel','kahani','story'],
+ ['मनोविज्ञान','psychology','self-help','selfhelp'],
+ ['बाल','children','kids','bachon'],
+ ['गणित','maths','mathematics'],
+ ['भाषा','language'],
+ ['कंप्यूटर','computer'],
+ ['कला','art'],
+ ['धर्म','religion'],
+ ['खेल','sports'],
+ ['कृषि','agriculture'],
+ ['पर्यावरण','environment']
+];
+const TAG_STOP=new Set(['ka','ki','ke','aur','me','mein','se','ko','ne','par','the','and','for','of','in','on','to','a','an','sampoorna','complete','guide','margdarshika','edition','book','ebook','evam','tatha','hai','hain','kya','jo','ya']);
+function parseTags(s){ const seen={}; return String(s||'').split(',').map(function(x){ return x.trim(); }).filter(function(x){ return x && !seen[x.toLowerCase()] && (seen[x.toLowerCase()]=1); }).slice(0,20); }
+function autoTags(b){
+  const text=((b.title||'')+' '+(b.subtitle||'')+' '+(b.category||'')+' '+(b.desc||'')).toLowerCase();
+  const tokens=text.split(/[^a-z0-9\u0900-\u097F]+/).filter(function(t){ return t.length>=2 && !TAG_STOP.has(t); });
+  const out={}, add=function(x){ if(x) out[x.toLowerCase()]=1; };
+  tokens.forEach(function(tok){
+    add(tok);
+    TAG_GROUPS.forEach(function(g){ if(g.some(function(v){ return v.toLowerCase()===tok; })) g.forEach(add); });
+  });
+  if(/competitive exam/i.test(b.category||'')){ add('competitive exam'); add('exam'); }
+  return Object.keys(out).slice(0,25);
+}
+function allTags(b){ const seen={}; return ((b.tags||[]).concat(autoTags(b))).filter(function(x){ const k=String(x).toLowerCase(); if(!x||seen[k]) return false; seen[k]=1; return true; }); }
+function refreshAutoTagsPreview(){
+  const el=document.getElementById('autoTagsPreview'); if(!el) return;
+  const b={title:document.getElementById('fTitle').value, subtitle:document.getElementById('fSubtitle').value, category:(document.getElementById('fCategoryNew')&&document.getElementById('fCategoryNew').value.trim())||document.getElementById('fCategory').value, desc:document.getElementById('fDesc').value};
+  const at=autoTags(b);
+  el.textContent=at.length?('Auto tags: '+at.join(', ')):'Auto tags: — (title/category likhte hi ban jayenge)';
+}
 function discountPct(b){ if(!b.mrp||b.mrp<=b.price) return 0; return Math.round((1-b.price/b.mrp)*100); }
 function effectiveStatus(b){
   if(b.status==='scheduled' && b.release){ const t=new Date(b.release).getTime(); if(!isNaN(t)&&t<=Date.now()) return 'live'; }
@@ -891,7 +943,7 @@ function filteredBooks(){
   let list=books.slice();
   if(state.statusFilter!=='all') list=list.filter(b=>effectiveStatus(b)===state.statusFilter || (state.statusFilter==='scheduled'&&b.status==='scheduled'));
   if(state.category!=='All') list=list.filter(b=>b.category===state.category);
-  if(state.q){ const q=state.q.toLowerCase(); list=list.filter(b=> (b.title+' '+b.subtitle+' '+b.author+' '+b.isbn+' '+(b.appCode||'')+' '+b.category).toLowerCase().includes(q)); }
+  if(state.q){ const q=state.q.toLowerCase(); list=list.filter(b=> (b.title+' '+b.subtitle+' '+b.author+' '+b.isbn+' '+(b.appCode||'')+' '+b.category+' '+((b.tags||[]).join(' '))+' '+autoTags(b).join(' ')).toLowerCase().includes(q)); }
   const s=document.getElementById('sortSelect').value;
   if(s==='price-low') list.sort((a,b)=>a.price-b.price);
   else if(s==='price-high') list.sort((a,b)=>b.price-a.price);
@@ -942,7 +994,7 @@ function drawBarcodes(){
 function findBook(id){ return books.find(b=>b.id===id); }
 function openDetails(id){
   const b=findBook(id); if(!b) return;
-  const st=effectiveStatus(b), pct=discountPct(b), code=bookCode(b);
+  const st=effectiveStatus(b), pct=discountPct(b), code=bookCode(b), tg=allTags(b);
   document.getElementById('detailsBody').innerHTML =
    '<div class="grid sm:grid-cols-5 gap-5">'
   +'<div class="sm:col-span-2"><div class="rounded-2xl overflow-hidden border border-[rgba(212,175,55,.35)] shadow-lg"><img src="'+esc(b.cover||FALLBACK_COVER)+'" class="w-full aspect-[3/4] object-contain" onerror="this.src=FALLBACK_COVER"></div>'
@@ -955,6 +1007,7 @@ function openDetails(id){
   +(b.subtitle?'<p class="text-sm text-gray-500 mt-1">'+esc(b.subtitle)+'</p>':'')
   +'<p class="text-sm mt-3">by <strong>'+esc(b.author||'Dayashankar Singh')+'</strong> &nbsp;•&nbsp; Publisher: <strong>Mr Singh Publications</strong></p>'
   +'<p class="text-xs text-gray-500 mt-1">'+esc(b.copyright||'© Mr Singh Publications. All Rights Reserved.')+(b.pages?' • '+b.pages+' pages • 6" × 9" Paperback':'')+'</p>'
+  +(tg.length?'<div class="flex gap-1.5 flex-wrap mt-3">'+tg.map(function(t){ return '<span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#F5EFE6] text-[#7A5E10] border border-[rgba(212,175,55,.35)]">#'+esc(t)+'</span>'; }).join('')+'</div>':'')
   +'<p class="mt-3"><span class="font-bold text-2xl">'+fmtINR(b.price)+'</span> '+(b.mrp&&b.mrp>b.price?'<span class="text-gray-400 line-through">'+fmtINR(b.mrp)+'</span> <span class="text-xs font-bold text-white px-2 py-1 rounded-full ml-1" style="background:linear-gradient(135deg,#D4AF37,#C59B27)">-'+pct+'% OFF</span>':'')+'</p>'
   +(st==='scheduled'&&b.release?'<p class="text-sm mt-2 text-amber-700 font-medium"><i class="fa-regular fa-calendar mr-1"></i>Releasing on '+new Date(b.release).toLocaleString('en-IN',{day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit'})+'</p>':'')
   +'<p class="text-sm text-gray-600 leading-relaxed mt-4 whitespace-pre-line">'+esc(b.desc||'A new book from Mr Singh Publications. Good Books | Greater Minds.')+'</p>'
@@ -1167,6 +1220,7 @@ function updatePreview(){
     wrap.style.display=''; document.getElementById('pvIsbnText').textContent='App Code '+appCode;
     if(typeof JsBarcode!=='undefined'){ try{ JsBarcode('#pvBarcode', appCode, {format:'CODE128', width:1.6, height:36, displayValue:false, margin:2, background:'transparent'}); }catch(e){} }
   } else { wrap.style.display='none'; }
+  refreshAutoTagsPreview();
 }
 function saveBook(ev){
   ev.preventDefault();
@@ -2613,7 +2667,7 @@ function filteredBooks(){
   if(state.statusFilter!=='all') list=list.filter(b=>effectiveStatus(b)===state.statusFilter || (state.statusFilter==='scheduled'&&b.status==='scheduled'));
   if(state.category==='Free eBooks') list=list.filter(b=>isFreeBook(b));
   else if(state.category!=='All') list=list.filter(b=>b.category===state.category);
-  if(state.q){ const q=state.q.toLowerCase(); list=list.filter(b=> (b.title+' '+b.subtitle+' '+b.author+' '+b.isbn+' '+(b.appCode||'')+' '+b.category).toLowerCase().includes(q)); }
+  if(state.q){ const q=state.q.toLowerCase(); list=list.filter(b=> (b.title+' '+b.subtitle+' '+b.author+' '+b.isbn+' '+(b.appCode||'')+' '+b.category+' '+((b.tags||[]).join(' '))+' '+autoTags(b).join(' ')).toLowerCase().includes(q)); }
   const s=document.getElementById('sortSelect').value;
   if(s==='price-low') list.sort((a,b)=>a.price-b.price);
   else if(s==='price-high') list.sort((a,b)=>b.price-a.price);
@@ -2759,7 +2813,7 @@ function saveBook(ev){
   const fp=document.getElementById('fPrintPlatform'); const fl=document.getElementById('fPrintLink'); const fpp=document.getElementById('fPrintPrice');
   const data={ id, title, subtitle:document.getElementById('fSubtitle').value.trim(), author:document.getElementById('fAuthor').value.trim()||'Dayashankar Singh',
     category:(document.getElementById('fCategoryNew')&&document.getElementById('fCategoryNew').value.trim())||document.getElementById('fCategory').value, price, mrp:+document.getElementById('fMrp').value||0, pages:+document.getElementById('fPages').value||0,
-    isbn:digits, appCode:finalAppCode, cover:document.getElementById('fCover').value.trim()||FALLBACK_COVER, status, release:status==='scheduled'?release:'', bestseller:fb?fb.checked:false, isNew:(document.getElementById('fIsNew')?document.getElementById('fIsNew').checked:false),
+    isbn:digits, appCode:finalAppCode, tags:parseTags(document.getElementById('fTags').value), cover:document.getElementById('fCover').value.trim()||FALLBACK_COVER, status, release:status==='scheduled'?release:'', bestseller:fb?fb.checked:false, isNew:(document.getElementById('fIsNew')?document.getElementById('fIsNew').checked:false),
     copyright:document.getElementById('fCopyright').value.trim()||'© Mr Singh Publications. All Rights Reserved.',
     payLink:document.getElementById('fPayLink').value.trim(), deliveryUrl:fd?fd.value.trim():'', printPlatform:fp?fp.value:'Amazon', printLink:fl?fl.value.trim():'', printPrice:fpp?+fpp.value||0:0, desc:document.getElementById('fDesc').value.trim(), created:Date.now() };
   const existing=findBook(id);
@@ -2781,6 +2835,7 @@ function editBook(id){
   const fn=document.getElementById('fIsNew'); if(fn) fn.checked=!!b.isNew;
   const cn=document.getElementById('fCategoryNew'); if(cn) cn.value='';
   document.getElementById('fAppCode').value=b.appCode||'';
+  document.getElementById('fTags').value=(b.tags||[]).join(', ');
   const fp=document.getElementById('fPrintPlatform'); if(fp) fp.value=b.printPlatform||'Amazon';
   const fl=document.getElementById('fPrintLink'); if(fl) fl.value=b.printLink||'';
   const fpp=document.getElementById('fPrintPrice'); if(fpp) fpp.value=b.printPrice||'';
