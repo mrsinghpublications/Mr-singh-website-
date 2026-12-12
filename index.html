@@ -142,7 +142,7 @@
         <button onclick="openPractice()" class="outline-btn rounded-full px-5 py-2.5 text-sm font-semibold"><i class="fa-solid fa-clipboard-question mr-2 text-[#C59B27]"></i>Free Practice • Mock Test</button>
       </div>
       <div class="flex flex-wrap gap-x-6 gap-y-2 mt-5 text-xs text-gray-600">
-        <span><i class="fa-solid fa-shield-halved text-[#C59B27] mr-1"></i>Secure payment: Cashfree / Razorpay</span>
+        <span><i class="fa-solid fa-shield-halved text-[#C59B27] mr-1"></i>Secure payment: Cashfree</span>
         <span><i class="fa-solid fa-barcode text-[#C59B27] mr-1"></i>Verified ISBN on every book</span>
         <span><i class="fa-solid fa-truck-fast text-[#C59B27] mr-1"></i>Paperback • 6&quot; × 9&quot; KDP edition</span>
       </div>
@@ -192,7 +192,7 @@
       </div>
     </div>
     <div class="grid sm:grid-cols-2 gap-4 mt-4">
-      <div class="glass rounded-2xl p-5"><i class="fa-solid fa-indian-rupee-sign text-[#C59B27] text-xl"></i><h3 class="font-semibold mt-2 text-sm">Pay in 1 Click</h3><p class="text-xs text-gray-500 mt-1 leading-relaxed">Buy Now opens your secure Cashfree or Razorpay payment link. Pay by UPI, card or net-banking, whichever you prefer.</p></div>
+      <div class="glass rounded-2xl p-5"><i class="fa-solid fa-indian-rupee-sign text-[#C59B27] text-xl"></i><h3 class="font-semibold mt-2 text-sm">Pay in 1 Click</h3><p class="text-xs text-gray-500 mt-1 leading-relaxed">Buy Now opens your secure Cashfree payment page. Pay by UPI, card or net-banking, whichever you prefer.</p></div>
       <div class="glass rounded-2xl p-5"><i class="fa-solid fa-pen-nib text-[#C59B27] text-xl"></i><h3 class="font-semibold mt-2 text-sm">Written by Dayashankar Singh</h3><p class="text-xs text-gray-500 mt-1 leading-relaxed">Author &amp; publisher, Mr Singh Publications, Sasaram, Bihar, India. Every book is checked page by page before it goes live.</p></div>
     </div>
   </section>
@@ -276,7 +276,7 @@
 <div id="payModal" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-3 sm:p-6" onclick="if(event.target===this) closeModal('payModal')">
   <div class="glass-strong rounded-3xl w-full max-w-md p-6">
     <div class="flex justify-between items-start">
-      <div><h3 class="font-serif font-bold text-xl">Complete Your Purchase</h3><p class="text-xs text-gray-500 mt-1">Secure payment via Cashfree / Razorpay</p></div>
+      <div><h3 class="font-serif font-bold text-xl">Complete Your Purchase</h3><p class="text-xs text-gray-500 mt-1">Secure payment via Cashfree</p></div>
       <button onclick="closeModal('payModal')" class="w-8 h-8 rounded-full bg-white border border-[rgba(212,175,55,.4)]"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div id="payBody" class="mt-4"></div>
@@ -1017,7 +1017,7 @@ function openDetails(id){
   +'<p class="text-[11px] text-gray-500 w-full"><i class="fa-solid fa-circle-info mr-1 text-[#C59B27]"></i>This store sells the eBook. The printed book is sold on '+(b.printLink?esc(b.printPlatform||'Amazon')+' (link above)':'an external store. The publisher adds that link in Admin')+'.</p>'
   +'<button onclick="openEmailModal(\'Enquiry: \'+b.title+\')" class="outline-btn rounded-full px-5 py-3 text-sm font-semibold"><i class="fa-regular fa-envelope mr-1"></i>Ask About This Book</button>'
   +'</div>'
-  +'<p class="text-[11px] text-gray-400 mt-3"><i class="fa-solid fa-shield-halved mr-1 text-[#C59B27]"></i>Secure payment via Cashfree / Razorpay. For help: mrsinghpublications@gmail.com</p>'
+  +'<p class="text-[11px] text-gray-400 mt-3"><i class="fa-solid fa-shield-halved mr-1 text-[#C59B27]"></i>Secure payment via Cashfree. For help: mrsinghpublications@gmail.com</p>'
   +'</div></div>';
   openModal('detailsModal');
   if(code.kind && typeof JsBarcode!=='undefined'){ try{ JsBarcode('#detailBarcode', code.value, {format:code.format, width:2, height:56, displayValue:false, margin:4, background:'transparent'}); }catch(e){} }
@@ -1032,7 +1032,7 @@ function buyBook(id){
   body.innerHTML =
    '<div class="flex gap-3 items-center glass rounded-2xl p-3"><img src="'+esc(b.cover||FALLBACK_COVER)+'" class="w-14 h-[76px] object-contain rounded-lg border border-[rgba(212,175,55,.35)]" onerror="this.src=FALLBACK_COVER"><div class="min-w-0"><p class="font-serif font-bold text-sm leading-snug">'+esc(b.title)+'</p><p class="text-xs text-gray-500">'+esc(b.author||'Dayashankar Singh')+'</p><p class="font-bold mt-1">'+fmtINR(b.price)+(b.mrp&&b.mrp>b.price?' <span class="text-xs text-gray-400 line-through font-normal">'+fmtINR(b.mrp)+'</span>':'')+'</p></div></div>'
   +(link
-    ? '<a href="'+esc(link)+'" target="_blank" rel="noopener" class="gold-btn block text-center rounded-full py-3 text-sm font-semibold mt-4"><i class="fa-solid fa-lock mr-2"></i>Pay Securely: '+fmtINR(b.price)+'</a><p class="text-[11px] text-gray-500 text-center mt-2">You will be taken to the secure Cashfree / Razorpay payment page in a new tab.</p>'
+    ? '<a href="'+esc(link)+'" target="_blank" rel="noopener" class="gold-btn block text-center rounded-full py-3 text-sm font-semibold mt-4"><i class="fa-solid fa-lock mr-2"></i>Pay Securely: '+fmtINR(b.price)+'</a><p class="text-[11px] text-gray-500 text-center mt-2">You will be taken to the secure Cashfree payment page in a new tab.</p>'
     : '<div class="bg-[#F5EFE6] border border-[rgba(212,175,55,.4)] rounded-2xl p-4 mt-4 text-sm leading-relaxed"><strong>No payment link set yet.</strong><br>Please email the publisher to order this book, or pay via UPI if shared below.</div>')
   +(settings.upi?'<div class="mt-3 flex items-center gap-2"><input readonly value="'+esc(settings.upi)+'" class="inp !text-xs flex-1" onclick="this.select()"><button onclick="copyText(\''+esc(settings.upi)+'\')" class="outline-btn rounded-full px-3 py-2 text-xs font-semibold shrink-0"><i class="fa-regular fa-copy mr-1"></i>Copy UPI</button></div>':'')
   +(settings.wa?'<a target="_blank" rel="noopener" href="https://wa.me/'+esc(settings.wa.replace(/\D/g,''))+'?text='+encodeURIComponent('Hi, I want to buy: '+b.title+' ('+fmtINR(b.price)+')')+'" class="outline-btn block text-center rounded-full py-2.5 text-sm font-semibold mt-3"><i class="fa-brands fa-whatsapp mr-2 text-green-600"></i>Order on WhatsApp</a>':'')
@@ -1581,7 +1581,7 @@ function buyBook(id){
    '<div class="flex gap-3 items-center glass rounded-2xl p-3"><img src="'+esc(b.cover||FALLBACK_COVER)+'" class="w-14 h-[76px] object-contain rounded-lg border border-[rgba(212,175,55,.35)]" onerror="this.src=FALLBACK_COVER"><div class="min-w-0"><p class="font-serif font-bold text-sm leading-snug">'+esc(b.title)+'</p><p class="text-xs text-gray-500">'+esc(b.author||'Dayashankar Singh')+' • Buying as '+esc(sessionUser.name)+'</p><p class="font-bold mt-1">'+fmtINR(b.price)+(b.mrp&&b.mrp>b.price?' <span class="text-xs text-gray-400 line-through font-normal">'+fmtINR(b.mrp)+'</span>':'')+'</p></div></div>'
   +'<p class="text-xs text-gray-500 mt-3 text-center">Payment gateway: <strong>'+gwName+'</strong></p>'
   +(link
-    ? '<a href="'+esc(link)+'" target="_blank" rel="noopener" onclick="window._paidBook=\''+b.id+'\'" class="gold-btn block text-center rounded-full py-3 text-sm font-semibold mt-2"><i class="fa-solid fa-lock mr-2"></i>Pay Securely: '+fmtINR(b.price)+'</a><p class="text-[11px] text-gray-500 text-center mt-2">You will be taken to the secure '+gwName+' payment page in a new tab.</p>'+((d.bulkAmt>0||d.couponAmt>0)?'<p class="text-[11px] text-amber-700 text-center mt-1">Note: discount sirf in-app Razorpay checkout par lagta hai. Payment link par full price ('+fmtINR(d.base)+') lagega.</p>':'')
+    ? '<a href="'+esc(link)+'" target="_blank" rel="noopener" onclick="window._paidBook=\''+b.id+'\'" class="gold-btn block text-center rounded-full py-3 text-sm font-semibold mt-2"><i class="fa-solid fa-lock mr-2"></i>Pay Securely: '+fmtINR(b.price)+'</a><p class="text-[11px] text-gray-500 text-center mt-2">You will be taken to the secure '+gwName+' payment page in a new tab.</p>'+((d.bulkAmt>0||d.couponAmt>0)?'<p class="text-[11px] text-amber-700 text-center mt-1">Note: discount sirf in-app checkout par lagta hai. Payment link par full price ('+fmtINR(d.base)+') lagega.</p>':'')
     : '<div class="bg-[#F5EFE6] border border-[rgba(212,175,55,.4)] rounded-2xl p-4 mt-3 text-sm leading-relaxed"><strong>No payment link set yet.</strong><br>Please email the publisher to order this book, or pay via UPI if shared below.</div>')
   +(settings.upi?'<div class="mt-3 flex items-center gap-2"><input readonly value="'+esc(settings.upi)+'" class="inp !text-xs flex-1" onclick="this.select()"><button onclick="copyText(\''+esc(settings.upi)+'\')" class="outline-btn rounded-full px-3 py-2 text-xs font-semibold shrink-0"><i class="fa-regular fa-copy mr-1"></i>Copy UPI</button></div>':'')
   +'<button onclick="closeModal(\'payModal\');openProfile()" class="outline-btn w-full rounded-full py-2.5 text-sm font-semibold mt-2"><i class="fa-solid fa-receipt mr-2"></i>View My Orders</button>'
